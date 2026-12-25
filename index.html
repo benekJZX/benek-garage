@@ -25,7 +25,7 @@
 <section class="hero"><div class="eyebrow">JAPANESE MARKETPLACE SEARCH</div><h1>FIND THE PART.<br><span>BUILD THE CAR.</span></h1><p>Wybierz jedną konkretną budę X100: Mark II, Chaser albo Cresta. Wyszukiwanie będzie ograniczone do wybranego modelu.</p></section>
 <section class="searchbox" aria-label="Wyszukiwarka części">
 <div class="searchrow"><input id="query" type="search" placeholder="Np. lampy, zderzak, gwint, body kit..." autocomplete="off"><button id="searchAll">SZUKAJ CZĘŚCI ↗</button></div>
-<div class="filters"><select id="model" aria-label="Wybierz model X100"><option value="マークII 100系 JZX100 GX100">Mark II · X100</option><option value="チェイサー 100系 JZX100 GX100">Chaser · X100</option><option value="クレスタ 100系 JZX100 GX100">Cresta · X100</option></select><select id="category"><option value="">Wszystkie kategorie</option><option value="エアロ">Aero / body kit</option><option value="バンパー">Zderzaki</option><option value="ヘッドライト">Lampy</option><option value="テールランプ">Lampy tylne</option><option value="車高調">Zawieszenie / gwint</option><option value="ホイール">Felgi</option><option value="マフラー">Wydech</option><option value="内装">Wnętrze</option><option value="エンジン">Silnik</option></select></div>
+<div class="filters"><select id="model" aria-label="Wybierz model X100"><option value="マークII 100系 JZX100 GX100">Mark II · X100</option><option value="チェイサー 100系 JZX100 GX100">Chaser · X100</option><option value="クレスタ 100系 JZX100 GX100">Cresta · X100</option></select><select id="category"><option value="">Wszystkie kategorie</option><option value="バンパー">Zderzaki – przód i tył</option><option value="フロントバンパー">Zderzak przedni</option><option value="リアバンパー">Zderzak tylny</option><option value="リアアンダースポイラー">Tylna dokładka / rear lip</option><option value="サイドステップ">Progi / side skirts</option><option value="エアロ">Aero / body kit</option><option value="ヘッドライト">Lampy przednie</option><option value="テールランプ">Lampy tylne</option><option value="車高調">Zawieszenie / gwint</option><option value="ホイール">Felgi</option><option value="マフラー">Wydech</option><option value="内装">Wnętrze</option><option value="エンジン">Silnik</option></select></div>
 <p class="hint">Wybierz jedną budę X100: Mark II, Chaser albo Cresta. Wyniki nie będą łączone między modelami. System doda oznaczenie modelu i — jeśli rozpozna hasło — japoński odpowiednik.</p>
 </section>
 <div class="sectionhead"><h2>JAPAN MARKETPLACES</h2><small id="searchState">Wyszukiwanie przez ZenMarket i źródła japońskie</small></div>
@@ -46,47 +46,19 @@
 <script>
 const terms={"lampy":"ヘッドライト","lampy przednie":"ヘッドライト","lampy tylne":"テールランプ","zderzak":"バンパー","zderzaki":"バンパー","maska":"ボンネット","błotnik":"フェンダー","body kit":"エアロ","bodykit":"エアロ","gwint":"車高調","zawieszenie":"車高調","felgi":"ホイール","koła":"ホイール","wydech":"マフラー","tłumik":"マフラー","fotele":"シート","fotel":"シート","kierownica":"ステアリング","silnik":"エンジン","turbo":"ターボ","intercooler":"インタークーラー","grill":"グリル","progi":"サイドステップ","lusterka":"ドアミラー","drift":"ドリフト"};
 const $=id=>document.getElementById(id);
-function build(){const raw=$('query').value.trim();const model=$('model').value;const category=$('category').value;const lower=raw.toLowerCase();const jp=terms[lower]||Object.entries(terms).find(([k])=>lower.includes(k))?.[1]||'';const broadTerms = {
-  'バンパー': 'バンパー bumper フロントバンパー リアバンパー エアロ 外装',
-  'エアロ': 'エアロ bodykit バンパー サイドステップ',
-  'ヘッドライト': 'ヘッドライト ライト lamp headlight',
-  'テールランプ': 'テールランプ テールライト tail lamp',
-  '車高調': '車高調 サスペンション suspension coilover',
-  'ホイール': 'ホイール アルミ wheels',
-  'マフラー': 'マフラー exhaust',
-  '内装': '内装 インテリア interior',
-  'エンジン': 'エンジン engine'
-};
- const categoryTerms=broadTerms[category]||category;
- const q=[model,categoryTerms,raw,jp].filter(Boolean).join(' ');const enc=encodeURIComponent(q);$('yahoo').href='https://auctions.yahoo.co.jp/search/search?p='+enc;$('mercari').href='https://jp.mercari.com/search?keyword='+enc;$('upgarage').href='https://www.upgarage.com/en/ec?category=car-items';$('searchState').textContent='Fraza: '+q;return q;}
+function build(){const raw=$('query').value.trim();const model=$('model').value;const category=$('category').value;const q=[model,category,raw].filter(Boolean).join(' ');const enc=encodeURIComponent(q);$('yahoo').href='https://auctions.yahoo.co.jp/search/search?p='+enc;$('mercari').href='https://jp.mercari.com/search?keyword='+enc;$('upgarage').href='https://www.upgarage.com/en/ec?category=car-items';$('searchState').textContent='Fraza: '+q;return q;}
 function runSearch(){
  const raw=$('query').value.trim();
  const model=$('model').value, category=$('category').value;
  if(!raw && !category){$('query').focus();$('searchState').textContent='Wpisz część lub wybierz kategorię';return;}
- const lower=raw.toLowerCase();
- const jp=terms[lower]||Object.entries(terms).find(([k])=>lower.includes(k))?.[1]||'';
- const broadTerms = {
-  'バンパー': 'バンパー bumper フロントバンパー リアバンパー エアロ 外装',
-  'エアロ': 'エアロ bodykit バンパー サイドステップ',
-  'ヘッドライト': 'ヘッドライト ライト lamp headlight',
-  'テールランプ': 'テールランプ テールライト tail lamp',
-  '車高調': '車高調 サスペンション suspension coilover',
-  'ホイール': 'ホイール アルミ wheels',
-  'マフラー': 'マフラー exhaust',
-  '内装': '内装 インテリア interior',
-  'エンジン': 'エンジン engine'
- };
- const categoryTerms=broadTerms[category]||category;
- const q=[model,categoryTerms,raw,jp].filter(Boolean).join(' ');
+ const q=[model,category,raw].filter(Boolean).join(' ');
  const enc=encodeURIComponent(q);
  $('yahoo').href='https://auctions.yahoo.co.jp/search/search?p='+enc;
  $('mercari').href='https://jp.mercari.com/search?keyword='+enc;
  $('upgarage').href='https://www.upgarage.com/en/ec?category=car-items';
  $('searchState').textContent='Fraza do wyszukiwania: '+q;
- $('queryNote').innerHTML='<b style="color:#f4f5f5">Twoja fraza:</b> '+escapeHtml(q)+'<br>Otworzyliśmy wyszukiwanie aukcji ZenMarket z Twoją frazą. W razie potrzeby możesz zmienić źródło na inne sklepy w panelu ZenMarket.';
- if(navigator.clipboard && navigator.clipboard.writeText){
-  navigator.clipboard.writeText(q).then(()=>{$('searchState').textContent='Fraza skopiowana · '+q;}).catch(()=>{$('searchState').textContent='Fraza: '+q;});
- }
+ $('queryNote').innerHTML='<b style="color:#f4f5f5">Twoja fraza:</b> '+escapeHtml(q)+'<br>Wyszukiwanie nie zawęża stanu przedmiotu — obejmuje również części używane. Wybierz kategorię, aby szukać konkretnej części.';
+ if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(q).then(()=>{$('searchState').textContent='Fraza skopiowana · '+q;}).catch(()=>{});}
  window.open('https://zenmarket.jp/en/yahoo.aspx?q='+encodeURIComponent(q),'_blank','noopener');
 }
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
