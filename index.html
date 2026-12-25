@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111315"><meta name="description" content="BENEK GARAGE — JZX100 Parts Finder. Wyszukiwarka japońskich części do Toyota Mark II JZX100 / GX100.">
+<title>BENEK GARAGE — JZX100 PARTS FINDER</title>
+<style>
+:root{color-scheme:dark;--bg:#101214;--panel:#191d20;--line:#30373c;--muted:#9aa3a9;--orange:#ff6b25;--white:#f4f5f5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#3b2115 0,transparent 35%),var(--bg);color:var(--white);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{width:min(1080px,100% - 32px);margin:auto}.top{padding:24px 0 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:12px;align-items:center}.mark{width:48px;height:48px;display:grid;place-items:center;background:var(--orange);color:#111;font-weight:1000;font-size:23px;transform:skew(-8deg);border-radius:8px}.brand strong{display:block;letter-spacing:2px;font-size:17px}.brand small{color:var(--muted);letter-spacing:3px;font-size:10px}.status{font-size:11px;color:var(--orange);border:1px solid #713a20;padding:6px 10px;border-radius:99px}
+.hero{padding:58px 0 30px}.eyebrow{color:var(--orange);font-size:12px;font-weight:800;letter-spacing:3px}.hero h1{font-size:clamp(34px,7vw,68px);line-height:.98;letter-spacing:-2px;margin:12px 0}.hero h1 span{color:var(--orange)}.hero p{color:var(--muted);max-width:620px;margin:18px 0 0}
+.searchbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 18px 60px #0005}.searchrow{display:flex;gap:10px}.searchrow input{flex:1;min-width:0;background:#0d0f10;border:1px solid #424a50;border-radius:10px;padding:16px;color:white;font-size:16px;outline:none}.searchrow input:focus{border-color:var(--orange)}button,.source a{border:0;border-radius:10px;background:var(--orange);color:#141414;font-weight:850;padding:0 20px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:50px}button:hover,.source a:hover{filter:brightness(1.1)}.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.filters select{background:#0d0f10;color:#ddd;border:1px solid var(--line);border-radius:8px;padding:10px;max-width:100%}.hint{color:var(--muted);font-size:12px;margin:12px 2px 0}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:36px 0 14px}.sectionhead h2{margin:0;font-size:20px}.sectionhead small{color:var(--muted)}
+.sources{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.source{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;min-height:150px;display:flex;flex-direction:column;align-items:flex-start}.source b{font-size:16px}.source small{color:var(--muted);font-size:12px;margin:4px 0 16px}.source a{margin-top:auto;min-height:38px;padding:0 13px;font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{border:1px solid var(--line);background:#171a1c;color:#ddd;border-radius:99px;padding:8px 12px;font-size:13px;cursor:pointer}.tag:hover{border-color:var(--orange);color:var(--orange)}
+.note{margin:28px 0;background:#171a1c;border-left:3px solid var(--orange);padding:14px 16px;color:var(--muted);font-size:13px}.footer{border-top:1px solid var(--line);padding:24px 0 36px;margin-top:42px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:720px){.sources{grid-template-columns:repeat(2,1fr)}.hero{padding-top:42px}.searchrow{flex-direction:column}.searchrow button{min-height:48px}.top{padding-top:18px}}
+@media(max-width:390px){.sources{grid-template-columns:1fr}.status{display:none}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="top"><div class="brand"><div class="mark">BG</div><div><strong>BENEK GARAGE</strong><small>JZX100 PARTS FINDER</small></div></div><div class="status">JDM PARTS SEARCH</div></header>
+<main>
+<section class="hero"><div class="eyebrow">JAPANESE MARKETPLACE SEARCH</div><h1>FIND THE PART.<br><span>BUILD THE CAR.</span></h1><p>Jedno miejsce do przygotowania wyszukiwania części do Toyota Mark II JZX100 / GX100 w najważniejszych japońskich serwisach.</p></section>
+<section class="searchbox" aria-label="Wyszukiwarka części">
+<div class="searchrow"><input id="query" type="search" placeholder="Np. lampy, zderzak, gwint, body kit..." autocomplete="off"><button id="searchAll">SZUKAJ CZĘŚCI ↗</button></div>
+<div class="filters"><select id="model"><option value="JZX100">Toyota Mark II JZX100</option><option value="GX100">Toyota Mark II GX100</option><option value="JZX100 GX100">JZX100 / GX100</option></select><select id="category"><option value="">Wszystkie kategorie</option><option value="エアロ">Aero / body kit</option><option value="バンパー">Zderzaki</option><option value="ヘッドライト">Lampy</option><option value="テールランプ">Lampy tylne</option><option value="車高調">Zawieszenie / gwint</option><option value="ホイール">Felgi</option><option value="マフラー">Wydech</option><option value="内装">Wnętrze</option><option value="エンジン">Silnik</option></select></div>
+<p class="hint">Wpisz część po polsku lub angielsku. System doda oznaczenie modelu i — jeśli rozpozna hasło — japoński odpowiednik.</p>
+</section>
+<div class="sectionhead"><h2>JAPAN SOURCES</h2><small id="searchState">Gotowe do wyszukiwania</small></div>
+<section class="sources">
+<article class="source"><b>Yahoo! Auctions Japan</b><small>ヤフオク · Aukcje i części używane</small><a id="yahoo" href="https://auctions.yahoo.co.jp/" target="_blank" rel="noopener">Otwórz wyniki ↗</a></article>
+<article class="source"><b>Mercari Japan</b><small>メルカリ · Oferty prywatne</small><a id="mercari" href="https://jp.mercari.com/" target="_blank" rel="noopener">Otwórz wyniki ↗</a></article>
+<article class="source"><b>Up Garage</b><small>アップガレージ · Części tuningowe</small><a id="upgarage" href="https://www.upgarage.com/" target="_blank" rel="noopener">Otwórz wyniki ↗</a></article>
+<article class="source"><b>Croooober</b><small>クルーバー · Used car parts</small><a id="croooober" href="https://www.croooober.com/" target="_blank" rel="noopener">Otwórz wyniki ↗</a></article>
+</section>
+<div class="sectionhead"><h2>POPULAR SEARCHES</h2><small>Szybkie frazy</small></div>
+<div class="tags" id="popular"></div>
+<div class="note"><b style="color:#f4f5f5">Uwaga:</b> BENEK GARAGE przygotowuje wyszukiwania i otwiera oryginalne serwisy. Wyniki, ceny, dostępność oraz zdjęcia są prezentowane przez poszczególne platformy — nie pobieramy ich automatycznie na tę stronę.</div>
+</main>
+<footer class="footer"><span>© BENEK GARAGE · JZX100 PARTS FINDER</span><span>BUILT FOR THE JDM COMMUNITY</span></footer>
+</div>
+<script>
+const terms={"lampy":"ヘッドライト","lampy przednie":"ヘッドライト","lampy tylne":"テールランプ","zderzak":"バンパー","zderzaki":"バンパー","maska":"ボンネット","błotnik":"フェンダー","body kit":"エアロ","bodykit":"エアロ","gwint":"車高調","zawieszenie":"車高調","felgi":"ホイール","koła":"ホイール","wydech":"マフラー","tłumik":"マフラー","fotele":"シート","fotel":"シート","kierownica":"ステアリング","silnik":"エンジン","turbo":"ターボ","intercooler":"インタークーラー","grill":"グリル","progi":"サイドステップ","lusterka":"ドアミラー","drift":"ドリフト"};
+const $=id=>document.getElementById(id);
+function build(){const raw=$('query').value.trim();const model=$('model').value;const category=$('category').value;const lower=raw.toLowerCase();const jp=terms[lower]||Object.entries(terms).find(([k])=>lower.includes(k))?.[1]||'';const q=[model,raw,jp,category].filter(Boolean).join(' ');const enc=encodeURIComponent(q);$('yahoo').href='https://auctions.yahoo.co.jp/search/search?p='+enc;$('mercari').href='https://jp.mercari.com/search?keyword='+enc;$('upgarage').href='https://www.upgarage.com/';$('croooober').href='https://www.croooober.com/';$('searchState').textContent=raw?'Fraza: '+q:'Wybierz część i rozpocznij wyszukiwanie';return raw;}
+$('searchAll').addEventListener('click',()=>{if(!build()){ $('query').focus();return;}['yahoo','mercari','upgarage','croooober'].forEach(id=>window.open($(id).href,'_blank','noopener'));});
+$('query').addEventListener('keydown',e=>{if(e.key==='Enter')$('searchAll').click();});
+$('category').addEventListener('change',()=>{if($('query').value.trim())build();});
+$('model').addEventListener('change',()=>{if($('query').value.trim())build();});
+const popular=['Lampy przednie','Zderzak','Body kit','Gwint','Felgi','Wydech','Fotele','Kierownica'];
+popular.forEach(label=>{const b=document.createElement('button');b.className='tag';b.textContent=label;b.addEventListener('click',()=>{$('query').value=label.toLowerCase();build();$('query').focus();});$('popular').appendChild(b);});
+</script></body></html>
