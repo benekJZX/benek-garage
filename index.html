@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#111315"><meta name="description" content="BENEK GARAGE — JZX100 Parts Finder. Wyszukiwarka japońskich części do Toyota Mark II, Chaser i Cresta X100.">
+<meta name="theme-color" content="#111315"><meta name="description" content="BENEK GARAGE — JZX100 Parts Finder. Wyszukiwarka japońskich części do Toyota Mark II, Chaser lub Cresta X100.">
 <title>BENEK GARAGE — JZX100 PARTS FINDER</title>
 <style>
 :root{color-scheme:dark;--bg:#101214;--panel:#191d20;--line:#30373c;--muted:#9aa3a9;--orange:#ff6b25;--white:#f4f5f5}
@@ -22,11 +22,11 @@
 <body><div class="wrap">
 <header class="top"><div class="brand"><div class="mark">BG</div><div><strong>BENEK GARAGE</strong><small>JZX100 PARTS FINDER</small></div></div><div class="status">JDM PARTS SEARCH</div></header>
 <main>
-<section class="hero"><div class="eyebrow">JAPANESE MARKETPLACE SEARCH</div><h1>FIND THE PART.<br><span>BUILD THE CAR.</span></h1><p>Jedno miejsce do wyszukiwania części do Toyota Mark II, Chaser i Cresta — wybierz model i generację, a BENEK GARAGE przygotuje odpowiednią frazę.</p></section>
+<section class="hero"><div class="eyebrow">JAPANESE MARKETPLACE SEARCH</div><h1>FIND THE PART.<br><span>BUILD THE CAR.</span></h1><p>Wybierz jedną konkretną budę X100: Mark II, Chaser albo Cresta. Wyszukiwanie będzie ograniczone do wybranego modelu.</p></section>
 <section class="searchbox" aria-label="Wyszukiwarka części">
 <div class="searchrow"><input id="query" type="search" placeholder="Np. lampy, zderzak, gwint, body kit..." autocomplete="off"><button id="searchAll">SZUKAJ CZĘŚCI ↗</button></div>
-<div class="filters"><select id="model"><option value="Toyota Mark II JZX100">Toyota Mark II · JZX100</option><option value="Toyota Mark II GX100">Toyota Mark II · GX100</option><option value="Toyota Chaser JZX100">Toyota Chaser · JZX100</option><option value="Toyota Chaser GX100">Toyota Chaser · GX100</option><option value="Toyota Cresta JZX100">Toyota Cresta · JZX100</option><option value="Toyota Cresta GX100">Toyota Cresta · GX100</option><option value="JZX100 Mark II Chaser Cresta">Wszystkie modele X100</option></select><select id="category"><option value="">Wszystkie kategorie</option><option value="エアロ">Aero / body kit</option><option value="バンパー">Zderzaki</option><option value="ヘッドライト">Lampy</option><option value="テールランプ">Lampy tylne</option><option value="車高調">Zawieszenie / gwint</option><option value="ホイール">Felgi</option><option value="マフラー">Wydech</option><option value="内装">Wnętrze</option><option value="エンジン">Silnik</option></select></div>
-<p class="hint">Najpierw wybierz model: Mark II, Chaser lub Cresta oraz kod nadwozia. Następnie wpisz część po polsku lub angielsku. System doda oznaczenie modelu i — jeśli rozpozna hasło — japoński odpowiednik.</p>
+<div class="filters"><select id="model" aria-label="Wybierz model X100"><option value="マークII 100系 JZX100 GX100">Mark II · X100</option><option value="チェイサー 100系 JZX100 GX100">Chaser · X100</option><option value="クレスタ 100系 JZX100 GX100">Cresta · X100</option></select><select id="category"><option value="">Wszystkie kategorie</option><option value="エアロ">Aero / body kit</option><option value="バンパー">Zderzaki</option><option value="ヘッドライト">Lampy</option><option value="テールランプ">Lampy tylne</option><option value="車高調">Zawieszenie / gwint</option><option value="ホイール">Felgi</option><option value="マフラー">Wydech</option><option value="内装">Wnętrze</option><option value="エンジン">Silnik</option></select></div>
+<p class="hint">Wybierz jedną budę X100: Mark II, Chaser albo Cresta. Wyniki nie będą łączone między modelami. System doda oznaczenie modelu i — jeśli rozpozna hasło — japoński odpowiednik.</p>
 </section>
 <div class="sectionhead"><h2>JAPAN MARKETPLACES</h2><small id="searchState">Wyszukiwanie przez ZenMarket i źródła japońskie</small></div>
 <section class="sources" id="sources">
