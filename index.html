@@ -33,7 +33,7 @@
 <article class="source"><b>Yahoo! Auctions Japan</b><small>ヤフオク · Aukcje i części używane</small><a id="yahoo" href="https://auctions.yahoo.co.jp/" target="_blank" rel="noopener">Otwórz wyniki ↗</a></article>
 <article class="source"><b>Mercari Japan</b><small>メルカリ · Oferty prywatne</small><a id="mercari" href="https://jp.mercari.com/" target="_blank" rel="noopener">Otwórz wyniki ↗</a></article>
 <article class="source"><b>Up Garage</b><small>アップガレージ · Części tuningowe</small><a id="upgarage" href="https://www.upgarage.com/" target="_blank" rel="noopener">Otwórz wyniki ↗</a></article>
-<article class="source"><b>Croooober</b><small>クルーバー · Used car parts</small><a id="croooober" href="https://www.croooober.com/" target="_blank" rel="noopener">Otwórz wyniki ↗</a></article>
+<article class="source"><b>Croooober → Up Garage</b><small>Serwis został połączony z Up Garage w 2024 r.</small><a href="https://www.upgarage.com/en/ec?category=car-items" target="_blank" rel="noopener">Przejdź do katalogu ↗</a></article>
 </section>
 <div class="sectionhead"><h2>POPULAR SEARCHES</h2><small>Szybkie frazy</small></div>
 <div class="tags" id="popular"></div>
@@ -44,8 +44,8 @@
 <script>
 const terms={"lampy":"ヘッドライト","lampy przednie":"ヘッドライト","lampy tylne":"テールランプ","zderzak":"バンパー","zderzaki":"バンパー","maska":"ボンネット","błotnik":"フェンダー","body kit":"エアロ","bodykit":"エアロ","gwint":"車高調","zawieszenie":"車高調","felgi":"ホイール","koła":"ホイール","wydech":"マフラー","tłumik":"マフラー","fotele":"シート","fotel":"シート","kierownica":"ステアリング","silnik":"エンジン","turbo":"ターボ","intercooler":"インタークーラー","grill":"グリル","progi":"サイドステップ","lusterka":"ドアミラー","drift":"ドリフト"};
 const $=id=>document.getElementById(id);
-function build(){const raw=$('query').value.trim();const model=$('model').value;const category=$('category').value;const lower=raw.toLowerCase();const jp=terms[lower]||Object.entries(terms).find(([k])=>lower.includes(k))?.[1]||'';const q=[model,raw,jp,category].filter(Boolean).join(' ');const enc=encodeURIComponent(q);$('yahoo').href='https://auctions.yahoo.co.jp/search/search?p='+enc;$('mercari').href='https://jp.mercari.com/search?keyword='+enc;$('upgarage').href='https://www.upgarage.com/';$('croooober').href='https://www.croooober.com/';$('searchState').textContent=raw?'Fraza: '+q:'Wybierz część i rozpocznij wyszukiwanie';return raw;}
-$('searchAll').addEventListener('click',()=>{if(!build()){ $('query').focus();return;}['yahoo','mercari','upgarage','croooober'].forEach(id=>window.open($(id).href,'_blank','noopener'));});
+function build(){const raw=$('query').value.trim();const model=$('model').value;const category=$('category').value;const lower=raw.toLowerCase();const jp=terms[lower]||Object.entries(terms).find(([k])=>lower.includes(k))?.[1]||'';const q=[model,raw,jp,category].filter(Boolean).join(' ');const enc=encodeURIComponent(q);$('yahoo').href='https://auctions.yahoo.co.jp/search/search?p='+enc;$('mercari').href='https://jp.mercari.com/search?keyword='+enc;$('upgarage').href='https://www.upgarage.com/en/ec?category=car-items';$('searchState').textContent=raw?'Fraza: '+q:'Wybierz część i rozpocznij wyszukiwanie';return raw;}
+$('searchAll').addEventListener('click',()=>{if(!build()){ $('query').focus();return;}['yahoo','mercari','upgarage'].forEach(id=>window.open($(id).href,'_blank','noopener'));});
 $('query').addEventListener('keydown',e=>{if(e.key==='Enter')$('searchAll').click();});
 $('category').addEventListener('change',()=>{if($('query').value.trim())build();});
 $('model').addEventListener('change',()=>{if($('query').value.trim())build();});
