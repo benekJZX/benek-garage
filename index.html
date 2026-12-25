@@ -17,6 +17,15 @@
 .results{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0 28px}.item{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column}.item img{width:100%;height:180px;object-fit:cover;background:#0d0f10}.itembody{padding:13px;display:flex;flex-direction:column;gap:8px;flex:1}.itemtitle{font-size:14px;line-height:1.35;font-weight:700}.price{color:var(--orange);font-size:20px;font-weight:900}.meta{font-size:11px;color:var(--muted)}.item a{margin-top:auto;color:#111;background:var(--orange);border-radius:8px;padding:10px;text-align:center;text-decoration:none;font-weight:800;font-size:13px}.loading,.empty{padding:22px;text-align:center;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:12px;grid-column:1/-1}.note{margin:28px 0;background:#171a1c;border-left:3px solid var(--orange);padding:14px 16px;color:var(--muted);font-size:13px}.footer{border-top:1px solid var(--line);padding:24px 0 36px;margin-top:42px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(max-width:720px){.sources{grid-template-columns:repeat(2,1fr)}.hero{padding-top:42px}.searchrow{flex-direction:column}.searchrow button{min-height:48px}.top{padding-top:18px}}
 @media(max-width:390px){.sources{grid-template-columns:1fr}.status{display:none}}
+
+.sourcechoice{display:none;margin:24px 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.sourcechoice.active{display:block}.sourcebuttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.sourcepick{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:16px;min-height:110px}
+.sourcepick small{font-weight:500;opacity:.8;margin-top:6px}
+.backbtn{background:transparent;color:var(--muted);border:1px solid var(--line);margin-top:14px}
+.wheelfilters{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.wheelfilters.active{display:grid}.wheelfilters label{font-size:11px;color:var(--muted)}.wheelfilters input,.wheelfilters select{width:100%;margin-top:4px;background:#0d0f10;color:white;border:1px solid var(--line);border-radius:8px;padding:10px}
+@media(max-width:600px){.sourcebuttons{grid-template-columns:1fr}.wheelfilters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body><div class="wrap">
@@ -26,16 +35,25 @@
 <section class="searchbox" aria-label="Wyszukiwarka części">
 <div class="searchrow"><input id="query" type="search" placeholder="Np. lampy, zderzak, gwint, body kit..." autocomplete="off"><button id="searchAll">SZUKAJ CZĘŚCI ↗</button></div>
 <div class="filters"><select id="model" aria-label="Wybierz model X100"><option value="マークII 100系">Mark II · X100</option><option value="チェイサー 100系">Chaser · X100</option><option value="クレスタ 100系">Cresta · X100</option></select><select id="category"><option value="">Wszystkie kategorie</option><option value="バンパー">Zderzaki</option><option value="リアアンダースポイラー">Tylne dokładki</option><option value="サイドステップ">Progi</option><option value="エアロ">Body kit / aero</option><option value="ヘッドライト">Lampy przednie</option><option value="テールランプ">Lampy tylne</option><option value="車高調">Zawieszenie</option><option value="ホイール">Felgi</option><option value="マフラー">Wydech</option><option value="内装">Wnętrze</option><option value="エンジン">Silnik</option></select></div>
-<p class="hint">Wybierz jedną budę X100: Mark II, Chaser albo Cresta. Wyniki nie będą łączone między modelami. System doda oznaczenie modelu i — jeśli rozpozna hasło — japoński odpowiednik.</p>
+<div class="wheelfilters" id="wheelFilters">
+<label>Średnica<input id="wheelDia" placeholder="np. 18"></label>
+<label>Szerokość<input id="wheelWidth" placeholder="np. 9.5J"></label>
+<label>ET<input id="wheelEt" placeholder="np. +15"></label>
+<label>Rozstaw śrub<input id="wheelPcd" value="5x114.3"></label>
+<label>Otwór centrujący<input id="wheelCb" placeholder="np. 73.1"></label>
+<label>Marka<input id="wheelBrand" placeholder="WORK, SSR, RAYS..."></label>
+</div>\n<p class="hint">Wybierz jedną budę X100: Mark II, Chaser albo Cresta. Wyniki nie będą łączone między modelami. System doda oznaczenie modelu i — jeśli rozpozna hasło — japoński odpowiednik.</p>
 </section>
-<div class="sectionhead"><h2>JAPAN MARKETPLACES</h2><small id="searchState">Wyszukiwanie przez ZenMarket i źródła japońskie</small></div>
-<section class="sources" id="sources">
-<article class="source"><b>ZenMarket · All Japan</b><small>Wyszukiwanie przez japońskie marketplace’y. Otwórz bezpośrednio wyszukiwanie aukcji ZenMarket z wpisaną frazą.</small><a id="zenmarket" href="https://zenmarket.jp/en/" target="_blank" rel="noopener">Otwórz ZenMarket ↗</a></article>
-<article class="source"><b>JDirectItems Auctions</b><small>Japońskie aukcje, części używane i rzadkie podzespoły.</small><a id="yahoo" href="https://auctions.yahoo.co.jp/" target="_blank" rel="noopener">Otwórz aukcje ↗</a></article>
-<article class="source"><b>Mercari Japan</b><small>Oferty prywatne, części używane i akcesoria.</small><a id="mercari" href="https://jp.mercari.com/" target="_blank" rel="noopener">Otwórz Mercari ↗</a></article>
-<article class="source"><b>Up Garage</b><small>Sklep z używanymi i tuningowymi częściami samochodowymi.</small><a id="upgarage" href="https://www.upgarage.com/en/ec?category=car-items" target="_blank" rel="noopener">Otwórz katalog ↗</a></article>
+<section class="sourcechoice" id="sourceChoice">
+<div class="eyebrow">SEARCH READY</div><h2>Gdzie chcesz szukać?</h2>
+<p class="hint" id="chosenQuery"></p>
+<div class="sourcebuttons">
+<button class="sourcepick" id="chooseZen">ZENMARKET ↗<small>Japońskie aukcje i marketplace’y</small></button>
+<button class="sourcepick" id="chooseUp">UP GARAGE ↗<small>Używane części i wyszukiwarka felg według parametrów</small></button>
+</div>
+<button class="backbtn" id="backSearch">← Wróć do ustawień</button>
 </section>
-<div class="note" id="queryNote"><b style="color:#f4f5f5">Jak szukać:</b> wpisz część, kliknij SZUKAJ CZĘŚCI, a BENEK GARAGE przygotuje frazę po japońsku. Skopiuj ją do ZenMarket i wybierz wyszukiwanie „All”, aby przeszukać dostępne sklepy i marketplace’y.</div>
+
 
 <div class="sectionhead"><h2>POPULAR SEARCHES</h2><small>Szybkie frazy</small></div>
 <div class="tags" id="popular"></div>
@@ -44,28 +62,42 @@
 <footer class="footer"><span>© BENEK GARAGE · JZX100 PARTS FINDER</span><span>BUILT FOR THE JDM COMMUNITY</span></footer>
 </div>
 <script>
-const terms={"lampy":"ヘッドライト","lampy przednie":"ヘッドライト","lampy tylne":"テールランプ","zderzak":"バンパー","zderzaki":"バンパー","maska":"ボンネット","błotnik":"フェンダー","body kit":"エアロ","bodykit":"エアロ","gwint":"車高調","zawieszenie":"車高調","felgi":"ホイール","koła":"ホイール","wydech":"マフラー","tłumik":"マフラー","fotele":"シート","fotel":"シート","kierownica":"ステアリング","silnik":"エンジン","turbo":"ターボ","intercooler":"インタークーラー","grill":"グリル","progi":"サイドステップ","lusterka":"ドアミラー","drift":"ドリフト"};
 const $=id=>document.getElementById(id);
-function build(){const raw=$('query').value.trim();const model=$('model').value;const category=$('category').value;const q=[model,category,raw].filter(Boolean).join(' ');const enc=encodeURIComponent(q);$('yahoo').href='https://auctions.yahoo.co.jp/search/search?p='+enc;$('mercari').href='https://jp.mercari.com/search?keyword='+enc;$('upgarage').href='https://www.upgarage.com/en/ec?category=car-items';$('searchState').textContent='Fraza: '+q;return q;}
-function runSearch(){
- const raw=$('query').value.trim();
- const model=$('model').value, category=$('category').value;
- if(!raw && !category){$('query').focus();$('searchState').textContent='Wpisz część lub wybierz kategorię';return;}
- const q=[model,category,raw].filter(Boolean).join(' ');
- const enc=encodeURIComponent(q);
- $('yahoo').href='https://auctions.yahoo.co.jp/search/search?p='+enc;
- $('mercari').href='https://jp.mercari.com/search?keyword='+enc;
- $('upgarage').href='https://www.upgarage.com/en/ec?category=car-items';
- $('searchState').textContent='Fraza do wyszukiwania: '+q;
- $('queryNote').innerHTML='<b style="color:#f4f5f5">Twoja fraza:</b> '+escapeHtml(q)+'<br>Wyszukiwanie nie zawęża stanu przedmiotu — obejmuje również części używane. Wybierz kategorię, aby szukać konkretnej części.';
- if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(q).then(()=>{$('searchState').textContent='Fraza skopiowana · '+q;}).catch(()=>{});}
- window.open('https://zenmarket.jp/en/yahoo.aspx?q='+encodeURIComponent(q),'_blank','noopener');
+let activeQuery='';
+function wheelQuery(){
+ const parts=[$('wheelDia').value&&$('wheelDia').value+' inch',$('wheelWidth').value,$('wheelEt').value&&'ET '+$('wheelEt').value,$('wheelPcd').value,$('wheelCb').value&&'hub '+$('wheelCb').value,$('wheelBrand').value].filter(Boolean);
+ return parts.join(' ');
 }
-function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function runSearch(){
+ const raw=$('query').value.trim(), model=$('model').value, category=$('category').value;
+ if(!raw&&!category){$('query').focus();return;}
+ const wheel=category==='ホイール';
+ const extra=wheel?wheelQuery():'';
+ activeQuery=[model,category,raw,extra].filter(Boolean).join(' ');
+ $('chosenQuery').textContent='Fraza: '+activeQuery;
+ $('sourceChoice').classList.add('active');
+ $('sourceChoice').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function openZen(){
+ window.open('https://zenmarket.jp/en/yahoo.aspx?q='+encodeURIComponent(activeQuery),'_blank','noopener');
+}
+function openUp(){
+ if(activeQuery.includes('ホイール')){
+  window.open('https://www.upgarage.com/en/','_blank','noopener');
+ }else{
+  window.open('https://www.upgarage.com/en/','_blank','noopener');
+ }
+}
 $('searchAll').addEventListener('click',runSearch);
-$('query').addEventListener('keydown',e=>{if(e.key==='Enter')$('searchAll').click();});
-$('category').addEventListener('change',()=>{if($('category').value || $('query').value.trim())runSearch();});
-$('model').addEventListener('change',()=>{if($('category').value || $('query').value.trim())runSearch();});
+$('query').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch();});
+$('category').addEventListener('change',()=>{
+ $('wheelFilters').classList.toggle('active',$('category').value==='ホイール');
+ if($('category').value||$('query').value.trim())runSearch();
+});
+$('model').addEventListener('change',()=>{if($('category').value||$('query').value.trim())runSearch();});
+$('chooseZen').addEventListener('click',openZen);
+$('chooseUp').addEventListener('click',openUp);
+$('backSearch').addEventListener('click',()=>{$('sourceChoice').classList.remove('active');});
 const popular=['Lampy przednie','Zderzak','Body kit','Gwint','Felgi','Wydech','Fotele','Kierownica'];
-popular.forEach(label=>{const b=document.createElement('button');b.className='tag';b.textContent=label;b.addEventListener('click',()=>{$('query').value=label.toLowerCase();$('query').focus();runSearch();});$('popular').appendChild(b);});
+popular.forEach(label=>{const b=document.createElement('button');b.className='tag';b.textContent=label;b.addEventListener('click',()=>{$('query').value=label.toLowerCase();if(label==='Felgi')$('category').value='ホイール';runSearch();});$('popular').appendChild(b);});
 </script></body></html>
