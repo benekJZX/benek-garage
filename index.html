@@ -30,7 +30,7 @@
 </section>
 <div class="sectionhead"><h2>JAPAN MARKETPLACES</h2><small id="searchState">Wyszukiwanie przez ZenMarket i źródła japońskie</small></div>
 <section class="sources" id="sources">
-<article class="source"><b>ZenMarket · All Japan</b><small>Wyszukiwanie przez japońskie marketplace’y. Otwórz ZenMarket i wklej skopiowaną frazę.</small><a id="zenmarket" href="https://zenmarket.jp/en/" target="_blank" rel="noopener">Otwórz ZenMarket ↗</a></article>
+<article class="source"><b>ZenMarket · All Japan</b><small>Wyszukiwanie przez japońskie marketplace’y. Otwórz bezpośrednio wyszukiwanie aukcji ZenMarket z wpisaną frazą.</small><a id="zenmarket" href="https://zenmarket.jp/en/" target="_blank" rel="noopener">Otwórz ZenMarket ↗</a></article>
 <article class="source"><b>JDirectItems Auctions</b><small>Japońskie aukcje, części używane i rzadkie podzespoły.</small><a id="yahoo" href="https://auctions.yahoo.co.jp/" target="_blank" rel="noopener">Otwórz aukcje ↗</a></article>
 <article class="source"><b>Mercari Japan</b><small>Oferty prywatne, części używane i akcesoria.</small><a id="mercari" href="https://jp.mercari.com/" target="_blank" rel="noopener">Otwórz Mercari ↗</a></article>
 <article class="source"><b>Up Garage</b><small>Sklep z używanymi i tuningowymi częściami samochodowymi.</small><a id="upgarage" href="https://www.upgarage.com/en/ec?category=car-items" target="_blank" rel="noopener">Otwórz katalog ↗</a></article>
@@ -64,11 +64,11 @@ function runSearch(){
  $('mercari').href='https://jp.mercari.com/search?keyword='+enc;
  $('upgarage').href='https://www.upgarage.com/en/ec?category=car-items';
  $('searchState').textContent='Fraza do wyszukiwania: '+q;
- $('queryNote').innerHTML='<b style="color:#f4f5f5">Twoja fraza:</b> '+escapeHtml(q)+'<br>Otwórz ZenMarket, wybierz „All” i wklej skopiowaną frazę w wyszukiwarkę.';
+ $('queryNote').innerHTML='<b style="color:#f4f5f5">Twoja fraza:</b> '+escapeHtml(q)+'<br>Otworzyliśmy wyszukiwanie aukcji ZenMarket z Twoją frazą. W razie potrzeby możesz zmienić źródło na inne sklepy w panelu ZenMarket.';
  if(navigator.clipboard && navigator.clipboard.writeText){
   navigator.clipboard.writeText(q).then(()=>{$('searchState').textContent='Fraza skopiowana · '+q;}).catch(()=>{$('searchState').textContent='Fraza: '+q;});
  }
- window.open('https://zenmarket.jp/en/','_blank','noopener');
+ window.open('https://zenmarket.jp/en/yahoo.aspx?q='+encodeURIComponent(q),'_blank','noopener');
 }
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 $('searchAll').addEventListener('click',runSearch);
