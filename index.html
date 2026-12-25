@@ -26,78 +26,63 @@
 .wheelfilters{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 .wheelfilters.active{display:grid}.wheelfilters label{font-size:11px;color:var(--muted)}.wheelfilters input,.wheelfilters select{width:100%;margin-top:4px;background:#0d0f10;color:white;border:1px solid var(--line);border-radius:8px;padding:10px}
 @media(max-width:600px){.sourcebuttons{grid-template-columns:1fr}.wheelfilters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.tabs{display:flex;gap:8px;margin:22px 0 8px}.tab{background:#202428;color:#cbd0d3;border:1px solid var(--line);min-height:44px;flex:1}.tab.active{background:var(--orange);color:#141414}.tabpanel{display:none}.tabpanel.active{display:block}
+.brandfilters,.calcgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}.brandfilters label,.searchbox label,.calculator label{display:block;color:var(--muted);font-size:12px}.brandfilters input,.brandfilters select,.filters label input,.calculator input{display:block;width:100%;margin-top:5px;background:#0d0f10;color:white;border:1px solid var(--line);border-radius:8px;padding:11px}.calculator{margin-top:24px}.calculator h2{margin:8px 0}.calcgrid>div{background:#111416;border:1px solid var(--line);border-radius:10px;padding:12px}.calcgrid h3{margin:0 0 10px}.calcgrid label+label{margin-top:10px}.calcresult{margin-top:14px;color:var(--white);line-height:1.7}.calcresult:empty{display:none}.calcresult strong{color:var(--orange)}
 </style>
 </head>
 <body><div class="wrap">
 <header class="top"><div class="brand"><img class="brand-logo" src="benek_garage_jzx100_no_car.svg" alt="BENEK GARAGE — JZX100 PARTS FINDER"></div><div class="status">JDM PARTS SEARCH</div></header>
 <main>
+<nav class="tabs" aria-label="Główne narzędzia">
+<button class="tab active" data-tab="partsPanel">JZX100 PARTS</button>
+<button class="tab" data-tab="wheelPanel">WHEEL FINDER</button>
+</nav>
+<div id="partsPanel" class="tabpanel active">
 <section class="hero"><div class="eyebrow">JAPANESE MARKETPLACE SEARCH</div><h1>FIND THE PART.<br><span>BUILD THE CAR.</span></h1><p>Wybierz jedną konkretną budę X100: Mark II, Chaser albo Cresta. Wyszukiwanie będzie ograniczone do wybranego modelu.</p></section>
 <section class="searchbox" aria-label="Wyszukiwarka części">
 <div class="searchrow"><input id="query" type="search" placeholder="Np. lampy, zderzak, gwint, body kit..." autocomplete="off"><button id="searchAll">SZUKAJ CZĘŚCI ↗</button></div>
-<div class="filters"><select id="model" aria-label="Wybierz model X100"><option value="マークII 100系">Mark II · X100</option><option value="チェイサー 100系">Chaser · X100</option><option value="クレスタ 100系">Cresta · X100</option></select><select id="category"><option value="">Wszystkie kategorie</option><option value="バンパー">Zderzaki</option><option value="リアアンダースポイラー">Tylne dokładki</option><option value="サイドステップ">Progi</option><option value="エアロ">Body kit / aero</option><option value="ヘッドライト">Lampy przednie</option><option value="テールランプ">Lampy tylne</option><option value="車高調">Zawieszenie</option><option value="ホイール">Felgi</option><option value="マフラー">Wydech</option><option value="内装">Wnętrze</option><option value="エンジン">Silnik</option></select></div>
-<div class="wheelfilters" id="wheelFilters">
-<label>Średnica<input id="wheelDia" placeholder="np. 18"></label>
-<label>Szerokość<input id="wheelWidth" placeholder="np. 9.5J"></label>
-<label>ET<input id="wheelEt" placeholder="np. +15"></label>
-<label>Rozstaw śrub<input id="wheelPcd" value="5x114.3"></label>
-<label>Otwór centrujący<input id="wheelCb" placeholder="np. 73.1"></label>
-<label>Marka<input id="wheelBrand" placeholder="WORK, SSR, RAYS..."></label>
-</div>\n<p class="hint">Wybierz jedną budę X100: Mark II, Chaser albo Cresta. Wyniki nie będą łączone między modelami. System doda oznaczenie modelu i — jeśli rozpozna hasło — japoński odpowiednik.</p>
-</section>
-<section class="sourcechoice" id="sourceChoice">
-<div class="eyebrow">SEARCH READY</div><h2>Gdzie chcesz szukać?</h2>
-<p class="hint" id="chosenQuery"></p>
-<div class="sourcebuttons">
-<button class="sourcepick" id="chooseZen">ZENMARKET ↗<small>Japońskie aukcje i marketplace’y</small></button>
-<button class="sourcepick" id="chooseUp">UP GARAGE ↗<small>Używane części i wyszukiwarka felg według parametrów</small></button>
+<div class="filters"><select id="model" aria-label="Wybierz model X100"><option value="マークII 100系">Mark II · X100</option><option value="チェイサー 100系">Chaser · X100</option><option value="クレスタ 100系">Cresta · X100</option></select><select id="category"><option value="">Wszystkie kategorie</option><option value="バンパー">Zderzaki</option><option value="リアアンダースポイラー">Tylne dokładki</option><option value="サイドステップ">Progi</option><option value="エアロ">Body kit / aero</option><option value="ヘッドライト">Lampy przednie</option><option value="テールランプ">Lampy tylne</option><option value="車高調">Zawieszenie</option><option value="マフラー">Wydech</option><option value="内装">Wnętrze</option><option value="エンジン">Silnik</option><option value="シート">Fotele</option><option value="ステアリング">Kierownice</option></select></div>
+<div class="brandfilters" id="brandFilters">
+<label>Producent fotela / kierownicy<select id="partBrand"><option value="">Dowolna marka</option><option>BRIDE</option><option>RECARO</option><option>SPARCO</option><option>バケットシート</option><option>NARDI</option><option>MOMO</option><option>PERSONAL</option><option>WORKS BELL</option></select></label>
+<label>Model (opcjonalnie)<input id="partModel" placeholder="np. Zeta III, Classic..."></label>
 </div>
-<button class="backbtn" id="backSearch">← Wróć do ustawień</button>
+<p class="hint">Wybierz model i kategorię. Możesz dopisać nazwę części lub producenta, aby zawęzić wyszukiwanie.</p>
 </section>
-
-
-<div class="sectionhead"><h2>POPULAR SEARCHES</h2><small>Szybkie frazy</small></div>
-<div class="tags" id="popular"></div>
-<div class="note"><b style="color:#f4f5f5">Uwaga:</b> BENEK GARAGE przygotowuje frazy wyszukiwania i kieruje do oryginalnych marketplace’ów. Automatyczne pobieranie ofert do własnych kart wymaga zgody lub oficjalnego dostępu do danych — nie pokazujemy fikcyjnych wyników.</div>
+<section class="sourcechoice" id="sourceChoice"><div class="eyebrow">SEARCH READY</div><h2>Gdzie chcesz szukać?</h2><p class="hint" id="chosenQuery"></p><div class="sourcebuttons"><button class="sourcepick" id="chooseZen">ZENMARKET ↗<small>Japońskie aukcje i marketplace’y</small></button><button class="sourcepick" id="chooseUp">UP GARAGE ↗<small>Używane części i wyszukiwanie produktów</small></button></div><button class="backbtn" id="backSearch">← Wróć do ustawień</button></section>
+<div class="sectionhead"><h2>POPULAR SEARCHES</h2><small>Szybkie frazy</small></div><div class="tags" id="popular"></div>
+<div class="note"><b style="color:#f4f5f5">Uwaga:</b> BENEK GARAGE przygotowuje frazy wyszukiwania i kieruje do oryginalnych marketplace’ów. Nie pokazujemy fikcyjnych wyników.</div>
+</div>
+<div id="wheelPanel" class="tabpanel">
+<section class="hero"><div class="eyebrow">UNIVERSAL WHEEL SEARCH</div><h1>FIND YOUR<br><span>PERFECT FITMENT.</span></h1><p>Wyszukuj felgi do dowolnej marki i modelu samochodu. Ustaw parametry, a następnie wybierz portal.</p></section>
+<section class="searchbox">
+<div class="filters"><label>Samochód (opcjonalnie)<input id="wheelCar" placeholder="np. BMW E90, Toyota JZX100"></label><label>Średnica<input id="wheelDia" placeholder="np. 18"></label><label>Szerokość<input id="wheelWidth" placeholder="np. 9.5J"></label><label>ET<input id="wheelEt" placeholder="np. +15"></label><label>Rozstaw śrub<input id="wheelPcd" placeholder="np. 5x114.3"></label><label>Otwór centrujący<input id="wheelCb" placeholder="np. 73.1"></label><label>Marka felg<input id="wheelBrand" placeholder="WORK, SSR, RAYS..."></label><label>Model felg<input id="wheelModel" placeholder="np. Meister, VS-KF"></label></div>
+<button id="wheelSearch" style="margin-top:14px">SZUKAJ FELG ↗</button>
+</section>
+<section class="sourcechoice" id="wheelSource"><div class="eyebrow">WHEEL SEARCH READY</div><h2>Gdzie chcesz szukać?</h2><p class="hint" id="wheelChosenQuery"></p><div class="sourcebuttons"><button class="sourcepick" id="wheelZen">ZENMARKET ↗<small>Wyszukiwanie według przygotowanej frazy</small></button><button class="sourcepick" id="wheelUp">UP GARAGE ↗<small>Otwórz portal i użyj Find Wheels by Specification</small></button></div><button class="backbtn" id="wheelBack">← Wróć do parametrów</button></section>
+<section class="searchbox calculator">
+<div class="eyebrow">WHEEL CALCULATOR</div><h2>Kalkulator porównania felg</h2><p class="hint">Wpisz obecne i nowe parametry. Wynik pokazuje zmianę położenia felgi, bez zgadywania czy zmieści się w nadkolu.</p>
+<div class="calcgrid"><div><h3>Obecna felga</h3><label>Szerokość (J)<input id="oldWidth" type="number" step="0.5" placeholder="np. 8"></label><label>ET<input id="oldEt" type="number" placeholder="np. 35"></label></div><div><h3>Nowa felga</h3><label>Szerokość (J)<input id="newWidth" type="number" step="0.5" placeholder="np. 9"></label><label>ET<input id="newEt" type="number" placeholder="np. 20"></label></div></div>
+<button id="calculateWheels" style="margin-top:14px">OBLICZ RÓŻNICĘ</button><div id="calcResult" class="calcresult" aria-live="polite"></div>
+</section>
+</div>
 </main>
 <footer class="footer"><span>© BENEK GARAGE · JZX100 PARTS FINDER</span><span>BUILT FOR THE JDM COMMUNITY</span></footer>
 </div>
 <script>
-const $=id=>document.getElementById(id);
-let activeQuery='';
-function wheelQuery(){
- const parts=[$('wheelDia').value&&$('wheelDia').value+' inch',$('wheelWidth').value,$('wheelEt').value&&'ET '+$('wheelEt').value,$('wheelPcd').value,$('wheelCb').value&&'hub '+$('wheelCb').value,$('wheelBrand').value].filter(Boolean);
- return parts.join(' ');
-}
-function runSearch(){
- const raw=$('query').value.trim(), model=$('model').value, category=$('category').value;
- if(!raw&&!category){$('query').focus();return;}
- const wheel=category==='ホイール';
- const extra=wheel?wheelQuery():'';
- activeQuery=[model,category,raw,extra].filter(Boolean).join(' ');
- $('chosenQuery').textContent='Fraza: '+activeQuery;
- $('sourceChoice').classList.add('active');
- $('sourceChoice').scrollIntoView({behavior:'smooth',block:'center'});
-}
-function openZen(){
- window.open('https://zenmarket.jp/en/yahoo.aspx?q='+encodeURIComponent(activeQuery),'_blank','noopener');
-}
-function openUp(){
- if(activeQuery.includes('ホイール')){
-  window.open('https://www.upgarage.com/en/','_blank','noopener');
- }else{
-  window.open('https://www.upgarage.com/en/','_blank','noopener');
- }
-}
-$('searchAll').addEventListener('click',runSearch);
-$('query').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch();});
-$('category').addEventListener('change',()=>{
- $('wheelFilters').classList.toggle('active',$('category').value==='ホイール');
- if($('category').value||$('query').value.trim())runSearch();
-});
+const $=id=>document.getElementById(id);let activeQuery='',wheelQueryText='';
+function showTab(id){document.querySelectorAll('.tabpanel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));$('sourceChoice').classList.remove('active');$('wheelSource').classList.remove('active');}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function runSearch(){const raw=$('query').value.trim(),model=$('model').value,cat=$('category').value,brand=$('partBrand').value,modelPart=$('partModel').value.trim();if(!raw&&!cat){$('query').focus();return;}activeQuery=[model,cat,raw,brand,modelPart].filter(Boolean).join(' ');$('chosenQuery').textContent='Fraza: '+activeQuery;$('sourceChoice').classList.add('active');$('sourceChoice').scrollIntoView({behavior:'smooth',block:'center'});}
+function openZen(){window.open('https://zenmarket.jp/en/yahoo.aspx?q='+encodeURIComponent(activeQuery),'_blank','noopener');}
+function openUp(){window.open('https://www.upgarage.com/en/','_blank','noopener');}
+$('searchAll').addEventListener('click',runSearch);$('query').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch();});
+$('category').addEventListener('change',()=>{$('brandFilters').style.display=['シート','ステアリング'].includes($('category').value)?'grid':'none';if($('category').value||$('query').value.trim())runSearch();});
 $('model').addEventListener('change',()=>{if($('category').value||$('query').value.trim())runSearch();});
-$('chooseZen').addEventListener('click',openZen);
-$('chooseUp').addEventListener('click',openUp);
-$('backSearch').addEventListener('click',()=>{$('sourceChoice').classList.remove('active');});
-const popular=['Lampy przednie','Zderzak','Body kit','Gwint','Felgi','Wydech','Fotele','Kierownica'];
-popular.forEach(label=>{const b=document.createElement('button');b.className='tag';b.textContent=label;b.addEventListener('click',()=>{$('query').value=label.toLowerCase();if(label==='Felgi')$('category').value='ホイール';runSearch();});$('popular').appendChild(b);});
+$('chooseZen').addEventListener('click',openZen);$('chooseUp').addEventListener('click',openUp);$('backSearch').addEventListener('click',()=>$('sourceChoice').classList.remove('active'));
+const popular=['Lampy przednie','Zderzak','Body kit','Gwint','Fotele','Kierownica','Wydech'];popular.forEach(label=>{const b=document.createElement('button');b.className='tag';b.textContent=label;b.addEventListener('click',()=>{$('query').value=label.toLowerCase();if(label==='Fotele')$('category').value='シート';if(label==='Kierownica')$('category').value='ステアリング';runSearch();});$('popular').appendChild(b);});
+function makeWheelQuery(){return [$('wheelCar').value.trim(),$('wheelDia').value&&$('wheelDia').value+' inch',$('wheelWidth').value,$('wheelEt').value&&'ET '+$('wheelEt').value,$('wheelPcd').value.trim(),$('wheelCb').value&&'hub '+$('wheelCb').value,$('wheelBrand').value.trim(),$('wheelModel').value.trim(),'ホイール'].filter(Boolean).join(' ');}
+$('wheelSearch').addEventListener('click',()=>{wheelQueryText=makeWheelQuery();if(wheelQueryText==='ホイール')return;$('wheelChosenQuery').textContent='Fraza: '+wheelQueryText;$('wheelSource').classList.add('active');$('wheelSource').scrollIntoView({behavior:'smooth',block:'center'});});
+$('wheelZen').addEventListener('click',()=>window.open('https://zenmarket.jp/en/yahoo.aspx?q='+encodeURIComponent(wheelQueryText),'_blank','noopener'));$('wheelUp').addEventListener('click',()=>window.open('https://www.upgarage.com/en/','_blank','noopener'));$('wheelBack').addEventListener('click',()=>$('wheelSource').classList.remove('active'));
+$('calculateWheels').addEventListener('click',()=>{const ow=Number($('oldWidth').value),oe=Number($('oldEt').value),nw=Number($('newWidth').value),ne=Number($('newEt').value);if(!ow||!nw||$('oldEt').value===''||$('newEt').value===''){$('calcResult').textContent='Uzupełnij szerokość i ET obu felg.';return;}const outer=((nw-ow)*25.4/2)-(ne-oe),inner=((nw-ow)*25.4/2)+(ne-oe);const fmt=x=>Math.abs(x).toFixed(1)+' mm';$('calcResult').innerHTML='<strong>Wynik porównania:</strong><br>Na zewnątrz: nowa felga '+(outer>=0?'bardziej wystaje o ':'chowa się o ')+fmt(outer)+'.<br>Od strony zawieszenia: '+(inner>=0?'zajmuje więcej miejsca o ':'ma więcej luzu o ')+fmt(inner)+'.<br><small>To porównanie geometrii felg, nie gwarancja dopasowania. Sprawdź zacisk hamulcowy, nadkole, oponę i rzeczywisty prześwit.</small>';});
 </script></body></html>
