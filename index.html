@@ -34,9 +34,19 @@
 :root{--bg:#0b0e10;--panel:#151a1e;--line:#303940;--muted:#a0aab0;--orange:#ff702b;--white:#f5f6f6}
 body{background-color:var(--bg);background-image:radial-gradient(ellipse at 82% 4%,rgba(255,103,36,.16),transparent 30%),linear-gradient(135deg,rgba(255,255,255,.018) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.018) 50%,rgba(255,255,255,.018) 75%,transparent 75%);background-size:auto,34px 34px}
 .wrap{width:min(1120px,100% - 36px)}
-.top{position:relative;padding:22px 0 18px;border-bottom:1px solid #343c42}
+.top{position:relative;display:flex;justify-content:center;padding:24px 0 20px;border-bottom:1px solid #343c42}
 .top:after{content:"";position:absolute;bottom:-1px;left:0;width:118px;height:2px;background:var(--orange);box-shadow:0 0 18px #ff702b88}
-.brand-logo{filter:drop-shadow(0 5px 16px #0009)}
+.brand-logo{width:min(270px,72vw);max-height:88px;margin:0 auto;object-position:center;filter:drop-shadow(0 5px 16px #0009)}
+.brand{justify-content:center;width:100%}
+.top:after{left:50%;transform:translateX(-50%);width:150px}
+/* Premium garage x Japanese street direction */
+:root{--orange:#ff702b;--redline:#b73525}
+body{background-image:radial-gradient(ellipse at 50% -18%,rgba(255,104,43,.19),transparent 42%),linear-gradient(135deg,rgba(255,255,255,.018) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.018) 50%,rgba(255,255,255,.018) 75%,transparent 75%);background-size:auto,34px 34px}
+.hero{border-top:1px solid #70402c}
+.eyebrow{letter-spacing:3.2px}
+.searchbox{box-shadow:0 24px 65px #0008,inset 0 1px #ffffff08}
+.tab.active{background:linear-gradient(135deg,#ff8848,#f15c20);box-shadow:0 5px 18px #ff702b35}
+@media(max-width:720px){.top{padding:18px 0 16px}.brand-logo{width:min(245px,76vw);max-height:78px}}
 .status{background:#ff702b12;border-color:#a34a24;color:#ff8a50;font-weight:800;letter-spacing:1.6px}
 .hero{position:relative;isolation:isolate;overflow:hidden;padding:62px 24px 36px;margin:12px -24px 20px;border:1px solid #30383e;border-radius:18px;background:linear-gradient(110deg,#151a1e 0%,#111518 58%,#21160f 100%);box-shadow:0 20px 55px #0005}
 .hero:before{content:"X100";position:absolute;z-index:-1;right:10px;bottom:-38px;font-size:clamp(110px,22vw,250px);line-height:1;font-weight:1000;letter-spacing:-.09em;color:#ffffff08;transform:skewX(-10deg)}
@@ -78,7 +88,7 @@ button:active{transform:translateY(1px) scale(.99)}
 </style>
 </head>
 <body><div class="wrap">
-<header class="top"><div class="brand"><button type="button" class="logo-home" id="logoHome" aria-label="Wróć do strony głównej"><img class="brand-logo" src="benek_garage_jzx100_no_car.svg" alt="BENEK GARAGE — JZX100 PARTS FINDER"></button></div><div class="status">JDM PARTS SEARCH</div></header>
+<header class="top"><div class="brand"><button type="button" class="logo-home" id="logoHome" aria-label="Wróć do strony głównej"><img class="brand-logo" src="benek_garage_jzx100_no_car.svg" alt="BENEK GARAGE — JZX100 PARTS FINDER"></button></div></header>
 <main>
 <nav class="tabs" aria-label="Kategorie wyszukiwania"><button class="tab active" data-tab="partsPanel">JZX100 PARTS</button><button class="tab" data-tab="seatsPanel">FOTELE</button><button class="tab" data-tab="steeringPanel">KIEROWNICE</button></nav>
 <div id="partsPanel" class="tabpanel active">
@@ -90,7 +100,6 @@ button:active{transform:translateY(1px) scale(.99)}
 <p class="hint">Wybierz model, kategorię i stan części. Możesz dopisać nazwę części lub producenta, aby zawęzić wyszukiwanie.</p>
 </section>
 
-<div class="sectionhead"><h2>POPULAR SEARCHES</h2><small>Szybkie frazy</small></div><div class="tags" id="popular"></div>
 <div class="note"><b style="color:#f4f5f5">Uwaga:</b> BENEK GARAGE przygotowuje frazy wyszukiwania i kieruje do oryginalnych marketplace’ów. Nie pokazujemy fikcyjnych wyników.</div>
 </div>
 <div id="seatsPanel" class="tabpanel">
@@ -121,5 +130,4 @@ $('model').addEventListener('change',()=>{if($('category').value||$('query').val
 $('seatSearch').addEventListener('click',()=>{const brand=$('seatBrand').value;if(!brand){$('seatBrand').focus();return;}showSources([brand,'シート',$('seatCondition').value,'-シートレール','-レール','-ブラケット'].filter(Boolean).join(' '));});
 $('steeringSearch').addEventListener('click',()=>{const brand=$('steeringBrand').value;if(!brand){$('steeringBrand').focus();return;}showSources([brand,'ステアリング',$('steeringCondition').value].filter(Boolean).join(' '));});
 $('chooseZen').addEventListener('click',openZen);$('chooseUp').addEventListener('click',openUp);$('backSearch').addEventListener('click',()=>$('sourceChoice').classList.remove('active'));
-const popular=['Lampy przednie','Zderzak','Body kit','Gwint','Wydech'];popular.forEach(label=>{const b=document.createElement('button');b.className='tag';b.textContent=label;b.addEventListener('click',()=>{$('query').value=label.toLowerCase();runSearch();});$('popular').appendChild(b);});
 </script></body></html>
