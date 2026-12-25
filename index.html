@@ -272,5 +272,6 @@ $('calculateFitment').addEventListener('click',()=>{
  const outer=newOuter-oldOuter,inner=newInner-oldInner,track=outer*2,diameter=(v.newDia-v.oldDia)*25.4;
  const fmt=n=>(n>0?'+':'')+n.toFixed(1)+' mm',dia=(diameter>0?'+':'')+diameter.toFixed(1)+' mm';
  $('fitmentResult').innerHTML='<div class="eyebrow">FITMENT REPORT</div><h3>Różnica względem obecnych felg</h3><div class="fitment-stats"><div class="fitment-stat"><small>NA ZEWNĄTRZ</small><b>'+fmt(outer)+'</b></div><div class="fitment-stat"><small>DO ZAWIESZENIA</small><b>'+fmt(inner)+'</b></div><div class="fitment-stat"><small>ZMIANA ROZSTAWU KÓŁ</small><b>'+fmt(track)+'</b></div></div><p>Zmiana średnicy felgi: <strong>'+dia+'</strong>. Efektywne ET nowej felgi: '+(v.newEt-v.spacer)+' (uwzględnia dystans '+v.spacer+' mm).</p><p>'+(outer>0?'Nowa felga wystaje bardziej na zewnątrz.':outer<0?'Nowa felga chowa się bardziej do środka.':'Położenie zewnętrznej krawędzi pozostaje takie samo.')+' '+(inner>0?'Od strony zawieszenia potrzeba więcej miejsca.':inner<0?'Nowa felga daje więcej miejsca od strony zawieszenia.':'Wewnętrzna krawędź pozostaje w tym samym miejscu.')+'</p>';
-});\n$('chooseZen').addEventListener('click',openZen);$('chooseUp').addEventListener('click',openUp);$('backSearch').addEventListener('click',()=>$('sourceChoice').classList.remove('active'));
+});
+$('chooseZen').addEventListener('click',openZen);$('chooseUp').addEventListener('click',openUp);$('backSearch').addEventListener('click',()=>$('sourceChoice').classList.remove('active'));
 </script></body></html>
