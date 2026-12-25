@@ -85,7 +85,21 @@ button:active{transform:translateY(1px) scale(.99)}
 @media(max-width:720px){.hero{padding:42px 18px 28px;margin:8px -4px 16px}.tabs{gap:5px;padding:6px}.tab{padding:0 8px;font-size:10px;letter-spacing:.5px}.searchbox{padding:17px}.hero:before{right:-8px;bottom:-18px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
-\n.footer-slogan{flex-basis:100%;text-align:center;margin-top:12px;color:var(--orange);font-weight:900;letter-spacing:3px;font-size:12px;text-transform:uppercase}\n</style>
+\n.footer-slogan{flex-basis:100%;text-align:center;margin-top:12px;color:var(--orange);font-weight:900;letter-spacing:3px;font-size:12px;text-transform:uppercase}\n
+/* Search selector cards — premium JDM */
+.searchcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.searchcard{position:relative;min-width:0;padding:14px;background:linear-gradient(145deg,#20272c 0%,#111619 100%);border:1px solid #3b464e;border-radius:13px;overflow:hidden;box-shadow:inset 0 1px #ffffff09,0 10px 24px #0003;transition:border-color .2s,transform .2s,box-shadow .2s}
+.searchcard:after{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:linear-gradient(var(--orange),#a83220);opacity:.85}
+.searchcard:focus-within{border-color:var(--orange);box-shadow:0 0 0 3px #ff702b1c,0 12px 28px #0005;transform:translateY(-2px)}
+.cardtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cardindex{font-size:10px;font-weight:900;letter-spacing:2px;color:var(--orange)}
+.cardicon{font-size:17px;color:#77848b;font-weight:800;letter-spacing:1px}
+.searchcard label{display:block;color:#f0f2f3;font-size:11px;font-weight:900;letter-spacing:1.2px}
+.searchcard label small{display:block;margin-top:2px;color:#77848b;font-size:9px;font-weight:650;letter-spacing:1.5px}
+.searchcard select{display:block;width:100%;min-width:0;margin-top:12px;padding:12px 30px 12px 11px;background:#0b0f11;color:#f4f5f5;border:1px solid #3b464e;border-radius:8px;font:700 13px system-ui;outline:none}
+.searchcard select:focus{border-color:var(--orange)}
+@media(max-width:700px){.searchcards{grid-template-columns:1fr;gap:9px}.searchcard{padding:12px 14px}.cardtop{margin-bottom:7px}.searchcard select{margin-top:8px}}
+</style>
 </head>
 <body><div class="wrap">
 <header class="top"><div class="brand"><button type="button" class="logo-home" id="logoHome" aria-label="Wróć do strony głównej"><img class="brand-logo" src="benek_garage_jzx100_no_car.svg" alt="BENEK GARAGE — JZX100 PARTS FINDER"></button></div></header>
@@ -95,7 +109,11 @@ button:active{transform:translateY(1px) scale(.99)}
 <section class="hero"><div class="eyebrow">JAPANESE MARKETPLACE SEARCH</div><h1>FIND THE PART.<br><span>BUILD THE CAR.</span></h1><p>Wybierz jedną konkretną budę X100: Mark II, Chaser albo Cresta. Wyszukiwanie będzie ograniczone do wybranego modelu.</p></section>
 <section class="searchbox" aria-label="Wyszukiwarka części">
 <div class="searchrow"><input id="query" type="search" placeholder="Np. lampy, zderzak, gwint, body kit..." autocomplete="off"><button id="searchAll">SZUKAJ CZĘŚCI ↗</button></div>
-<div class="filters"><select id="model" aria-label="Wybierz model X100"><option value="マークII 100系">Mark II · X100</option><option value="チェイサー 100系">Chaser · X100</option><option value="クレスタ 100系">Cresta · X100</option></select><select id="category"><option value="">Wszystkie kategorie</option><option value="バンパー">Zderzaki</option><option value="リアアンダースポイラー">Tylne dokładki</option><option value="サイドステップ">Progi</option><option value="エアロ">Body kit / aero</option><option value="ヘッドライト">Lampy przednie</option><option value="テールランプ">Lampy tylne</option><option value="車高調">Zawieszenie</option><option value="マフラー">Wydech</option><option value="内装">Wnętrze</option><option value="エンジン">Silnik</option></select><select id="condition" aria-label="Stan części"><option value="">Nowe i używane</option><option value="新品">Nowe</option><option value="中古">Używane</option></select></div>
+<div class="searchcards">
+<div class="searchcard"><div class="cardtop"><span class="cardindex">01</span><span class="cardicon">車</span></div><label for="model">WYBIERZ MODEL <small>CHOOSE YOUR CHASSIS</small></label><select id="model" aria-label="Wybierz model X100"><option value="マークII 100系">Mark II · X100</option><option value="チェイサー 100系">Chaser · X100</option><option value="クレスタ 100系">Cresta · X100</option></select></div>
+<div class="searchcard"><div class="cardtop"><span class="cardindex">02</span><span class="cardicon">部品</span></div><label for="category">KATEGORIA CZĘŚCI <small>SELECT PART TYPE</small></label><select id="category"><option value="">Wszystkie kategorie</option><option value="バンパー">Zderzaki</option><option value="リアアンダースポイラー">Tylne dokładki</option><option value="サイドステップ">Progi</option><option value="エアロ">Body kit / aero</option><option value="ヘッドライト">Lampy przednie</option><option value="テールランプ">Lampy tylne</option><option value="車高調">Zawieszenie</option><option value="マフラー">Wydech</option><option value="内装">Wnętrze</option><option value="エンジン">Silnik</option></select></div>
+<div class="searchcard"><div class="cardtop"><span class="cardindex">03</span><span class="cardicon">状態</span></div><label for="condition">STAN CZĘŚCI <small>PART CONDITION</small></label><select id="condition" aria-label="Stan części"><option value="">Nowe i używane</option><option value="新品">Nowe</option><option value="中古">Używane</option></select></div>
+</div>
 
 <p class="hint">Wybierz model, kategorię i stan części. Możesz dopisać nazwę części lub producenta, aby zawęzić wyszukiwanie.</p>
 </section>
