@@ -46,14 +46,38 @@
 <script>
 const terms={"lampy":"ヘッドライト","lampy przednie":"ヘッドライト","lampy tylne":"テールランプ","zderzak":"バンパー","zderzaki":"バンパー","maska":"ボンネット","błotnik":"フェンダー","body kit":"エアロ","bodykit":"エアロ","gwint":"車高調","zawieszenie":"車高調","felgi":"ホイール","koła":"ホイール","wydech":"マフラー","tłumik":"マフラー","fotele":"シート","fotel":"シート","kierownica":"ステアリング","silnik":"エンジン","turbo":"ターボ","intercooler":"インタークーラー","grill":"グリル","progi":"サイドステップ","lusterka":"ドアミラー","drift":"ドリフト"};
 const $=id=>document.getElementById(id);
-function build(){const raw=$('query').value.trim();const model=$('model').value;const category=$('category').value;const lower=raw.toLowerCase();const jp=terms[lower]||Object.entries(terms).find(([k])=>lower.includes(k))?.[1]||'';const q=[model,category,raw,jp].filter(Boolean).join(' ');const enc=encodeURIComponent(q);$('yahoo').href='https://auctions.yahoo.co.jp/search/search?p='+enc;$('mercari').href='https://jp.mercari.com/search?keyword='+enc;$('upgarage').href='https://www.upgarage.com/en/ec?category=car-items';$('searchState').textContent='Fraza: '+q;return q;}
+function build(){const raw=$('query').value.trim();const model=$('model').value;const category=$('category').value;const lower=raw.toLowerCase();const jp=terms[lower]||Object.entries(terms).find(([k])=>lower.includes(k))?.[1]||'';const broadTerms = {
+  'バンパー': 'バンパー bumper フロントバンパー リアバンパー エアロ 外装',
+  'エアロ': 'エアロ bodykit バンパー サイドステップ',
+  'ヘッドライト': 'ヘッドライト ライト lamp headlight',
+  'テールランプ': 'テールランプ テールライト tail lamp',
+  '車高調': '車高調 サスペンション suspension coilover',
+  'ホイール': 'ホイール アルミ wheels',
+  'マフラー': 'マフラー exhaust',
+  '内装': '内装 インテリア interior',
+  'エンジン': 'エンジン engine'
+};
+ const categoryTerms=broadTerms[category]||category;
+ const q=[model,categoryTerms,raw,jp].filter(Boolean).join(' ');const enc=encodeURIComponent(q);$('yahoo').href='https://auctions.yahoo.co.jp/search/search?p='+enc;$('mercari').href='https://jp.mercari.com/search?keyword='+enc;$('upgarage').href='https://www.upgarage.com/en/ec?category=car-items';$('searchState').textContent='Fraza: '+q;return q;}
 function runSearch(){
  const raw=$('query').value.trim();
  const model=$('model').value, category=$('category').value;
  if(!raw && !category){$('query').focus();$('searchState').textContent='Wpisz część lub wybierz kategorię';return;}
  const lower=raw.toLowerCase();
  const jp=terms[lower]||Object.entries(terms).find(([k])=>lower.includes(k))?.[1]||'';
- const q=[model,category,raw,jp].filter(Boolean).join(' ');
+ const broadTerms = {
+  'バンパー': 'バンパー bumper フロントバンパー リアバンパー エアロ 外装',
+  'エアロ': 'エアロ bodykit バンパー サイドステップ',
+  'ヘッドライト': 'ヘッドライト ライト lamp headlight',
+  'テールランプ': 'テールランプ テールライト tail lamp',
+  '車高調': '車高調 サスペンション suspension coilover',
+  'ホイール': 'ホイール アルミ wheels',
+  'マフラー': 'マフラー exhaust',
+  '内装': '内装 インテリア interior',
+  'エンジン': 'エンジン engine'
+ };
+ const categoryTerms=broadTerms[category]||category;
+ const q=[model,categoryTerms,raw,jp].filter(Boolean).join(' ');
  const enc=encodeURIComponent(q);
  $('yahoo').href='https://auctions.yahoo.co.jp/search/search?p='+enc;
  $('mercari').href='https://jp.mercari.com/search?keyword='+enc;
