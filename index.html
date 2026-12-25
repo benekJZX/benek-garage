@@ -56,7 +56,7 @@ function runSearch(){const cat=$('category').value,seatWheel=['シート','ス�
 function openZen(){window.open('https://zenmarket.jp/en/yahoo.aspx?q='+encodeURIComponent(activeQuery),'_blank','noopener');}
 function openUp(){window.open('https://www.upgarage.com/en/','_blank','noopener');}
 $('searchAll').addEventListener('click',runSearch);$('query').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch();});
-$('category').addEventListener('change',()=>{const seatWheel=['シート','ステアリング'].includes($('category').value);$('brandFilters').style.display=seatWheel?'grid':'none';$('partBrand').value='';if($('category').value||$('query').value.trim())runSearch();});
+$('category').addEventListener('change',()=>{const seatWheel=['シート','ステアリング'].includes($('category').value);$('brandFilters').style.display=seatWheel?'grid':'none';$('query').style.display=seatWheel?'none':'';$('partBrand').value='';if($('category').value||$('query').value.trim())runSearch();});
 $('model').addEventListener('change',()=>{if($('category').value||$('query').value.trim())runSearch();});
 $('chooseZen').addEventListener('click',openZen);$('chooseUp').addEventListener('click',openUp);$('backSearch').addEventListener('click',()=>$('sourceChoice').classList.remove('active'));
 const popular=['Lampy przednie','Zderzak','Body kit','Gwint','Fotele','Kierownica','Wydech'];popular.forEach(label=>{const b=document.createElement('button');b.className='tag';b.textContent=label;b.addEventListener('click',()=>{$('query').value=label.toLowerCase();if(label==='Fotele')$('category').value='シート';if(label==='Kierownica')$('category').value='ステアリング';$('category').dispatchEvent(new Event('change'));});$('popular').appendChild(b);});
