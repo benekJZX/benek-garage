@@ -46,14 +46,14 @@
 <script>
 const terms={"lampy":"ヘッドライト","lampy przednie":"ヘッドライト","lampy tylne":"テールランプ","zderzak":"バンパー","zderzaki":"バンパー","maska":"ボンネット","błotnik":"フェンダー","body kit":"エアロ","bodykit":"エアロ","gwint":"車高調","zawieszenie":"車高調","felgi":"ホイール","koła":"ホイール","wydech":"マフラー","tłumik":"マフラー","fotele":"シート","fotel":"シート","kierownica":"ステアリング","silnik":"エンジン","turbo":"ターボ","intercooler":"インタークーラー","grill":"グリル","progi":"サイドステップ","lusterka":"ドアミラー","drift":"ドリフト"};
 const $=id=>document.getElementById(id);
-function build(){const raw=$('query').value.trim();const model=$('model').value;const category=$('category').value;const lower=raw.toLowerCase();const jp=terms[lower]||Object.entries(terms).find(([k])=>lower.includes(k))?.[1]||'';const q=[model,raw,jp,category].filter(Boolean).join(' ');const enc=encodeURIComponent(q);$('yahoo').href='https://auctions.yahoo.co.jp/search/search?p='+enc;$('mercari').href='https://jp.mercari.com/search?keyword='+enc;$('upgarage').href='https://www.upgarage.com/en/ec?category=car-items';$('searchState').textContent=raw?'Fraza: '+q:'Wybierz część i rozpocznij wyszukiwanie';return raw;}
+function build(){const raw=$('query').value.trim();const model=$('model').value;const category=$('category').value;const lower=raw.toLowerCase();const jp=terms[lower]||Object.entries(terms).find(([k])=>lower.includes(k))?.[1]||'';const q=[model,category,raw,jp].filter(Boolean).join(' ');const enc=encodeURIComponent(q);$('yahoo').href='https://auctions.yahoo.co.jp/search/search?p='+enc;$('mercari').href='https://jp.mercari.com/search?keyword='+enc;$('upgarage').href='https://www.upgarage.com/en/ec?category=car-items';$('searchState').textContent='Fraza: '+q;return q;}
 function runSearch(){
  const raw=$('query').value.trim();
- if(!raw){$('query').focus();return;}
  const model=$('model').value, category=$('category').value;
+ if(!raw && !category){$('query').focus();$('searchState').textContent='Wpisz część lub wybierz kategorię';return;}
  const lower=raw.toLowerCase();
  const jp=terms[lower]||Object.entries(terms).find(([k])=>lower.includes(k))?.[1]||'';
- const q=[model,raw,jp,category].filter(Boolean).join(' ');
+ const q=[model,category,raw,jp].filter(Boolean).join(' ');
  const enc=encodeURIComponent(q);
  $('yahoo').href='https://auctions.yahoo.co.jp/search/search?p='+enc;
  $('mercari').href='https://jp.mercari.com/search?keyword='+enc;
@@ -68,8 +68,8 @@ function runSearch(){
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 $('searchAll').addEventListener('click',runSearch);
 $('query').addEventListener('keydown',e=>{if(e.key==='Enter')$('searchAll').click();});
-$('category').addEventListener('change',()=>{if($('query').value.trim())build();});
-$('model').addEventListener('change',()=>{if($('query').value.trim())build();});
+$('category').addEventListener('change',()=>{if($('category').value || $('query').value.trim())runSearch();});
+$('model').addEventListener('change',()=>{if($('category').value || $('query').value.trim())runSearch();});
 const popular=['Lampy przednie','Zderzak','Body kit','Gwint','Felgi','Wydech','Fotele','Kierownica'];
 popular.forEach(label=>{const b=document.createElement('button');b.className='tag';b.textContent=label;b.addEventListener('click',()=>{$('query').value=label.toLowerCase();$('query').focus();runSearch();});$('popular').appendChild(b);});
 </script></body></html>
