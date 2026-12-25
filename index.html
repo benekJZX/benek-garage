@@ -14,7 +14,7 @@
 .sectionhead{display:flex;justify-content:space-between;align-items:end;margin:36px 0 14px}.sectionhead h2{margin:0;font-size:20px}.sectionhead small{color:var(--muted)}
 .sources{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.source{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;min-height:150px;display:flex;flex-direction:column;align-items:flex-start}.source b{font-size:16px}.source small{color:var(--muted);font-size:12px;margin:4px 0 16px}.source a{margin-top:auto;min-height:38px;padding:0 13px;font-size:13px}
 .tags{display:flex;flex-wrap:wrap;gap:8px}.tag{border:1px solid var(--line);background:#171a1c;color:#ddd;border-radius:99px;padding:8px 12px;font-size:13px;cursor:pointer}.tag:hover{border-color:var(--orange);color:var(--orange)}
-.note{margin:28px 0;background:#171a1c;border-left:3px solid var(--orange);padding:14px 16px;color:var(--muted);font-size:13px}.footer{border-top:1px solid var(--line);padding:24px 0 36px;margin-top:42px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.results{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0 28px}.item{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column}.item img{width:100%;height:180px;object-fit:cover;background:#0d0f10}.itembody{padding:13px;display:flex;flex-direction:column;gap:8px;flex:1}.itemtitle{font-size:14px;line-height:1.35;font-weight:700}.price{color:var(--orange);font-size:20px;font-weight:900}.meta{font-size:11px;color:var(--muted)}.item a{margin-top:auto;color:#111;background:var(--orange);border-radius:8px;padding:10px;text-align:center;text-decoration:none;font-weight:800;font-size:13px}.loading,.empty{padding:22px;text-align:center;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:12px;grid-column:1/-1}.note{margin:28px 0;background:#171a1c;border-left:3px solid var(--orange);padding:14px 16px;color:var(--muted);font-size:13px}.footer{border-top:1px solid var(--line);padding:24px 0 36px;margin-top:42px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 @media(max-width:720px){.sources{grid-template-columns:repeat(2,1fr)}.hero{padding-top:42px}.searchrow{flex-direction:column}.searchrow button{min-height:48px}.top{padding-top:18px}}
 @media(max-width:390px){.sources{grid-template-columns:1fr}.status{display:none}}
 </style>
@@ -28,7 +28,7 @@
 <div class="filters"><select id="model"><option value="JZX100">Toyota Mark II JZX100</option><option value="GX100">Toyota Mark II GX100</option><option value="JZX100 GX100">JZX100 / GX100</option></select><select id="category"><option value="">Wszystkie kategorie</option><option value="エアロ">Aero / body kit</option><option value="バンパー">Zderzaki</option><option value="ヘッドライト">Lampy</option><option value="テールランプ">Lampy tylne</option><option value="車高調">Zawieszenie / gwint</option><option value="ホイール">Felgi</option><option value="マフラー">Wydech</option><option value="内装">Wnętrze</option><option value="エンジン">Silnik</option></select></div>
 <p class="hint">Wpisz część po polsku lub angielsku. System doda oznaczenie modelu i — jeśli rozpozna hasło — japoński odpowiednik.</p>
 </section>
-<div class="sectionhead"><h2>JAPAN SOURCES</h2><small id="searchState">Gotowe do wyszukiwania</small></div>
+<div class="sectionhead"><h2>WYNIKI W BENEK GARAGE</h2><small id="resultCount">Yahoo! Auctions Japan · LIVE SEARCH</small></div><section id="results" class="results"><div class="empty">Wpisz część i kliknij SZUKAJ CZĘŚCI — tutaj pojawią się prawdziwe aukcje.</div></section>\n<div class="sectionhead"><h2>JAPAN SOURCES</h2><small id="searchState">Gotowe do wyszukiwania</small></div>
 <section class="sources">
 <article class="source"><b>Yahoo! Auctions Japan</b><small>ヤフオク · Aukcje i części używane</small><a id="yahoo" href="https://auctions.yahoo.co.jp/" target="_blank" rel="noopener">Otwórz wyniki ↗</a></article>
 <article class="source"><b>Mercari Japan</b><small>メルカリ · Oferty prywatne</small><a id="mercari" href="https://jp.mercari.com/" target="_blank" rel="noopener">Otwórz wyniki ↗</a></article>
@@ -45,7 +45,38 @@
 const terms={"lampy":"ヘッドライト","lampy przednie":"ヘッドライト","lampy tylne":"テールランプ","zderzak":"バンパー","zderzaki":"バンパー","maska":"ボンネット","błotnik":"フェンダー","body kit":"エアロ","bodykit":"エアロ","gwint":"車高調","zawieszenie":"車高調","felgi":"ホイール","koła":"ホイール","wydech":"マフラー","tłumik":"マフラー","fotele":"シート","fotel":"シート","kierownica":"ステアリング","silnik":"エンジン","turbo":"ターボ","intercooler":"インタークーラー","grill":"グリル","progi":"サイドステップ","lusterka":"ドアミラー","drift":"ドリフト"};
 const $=id=>document.getElementById(id);
 function build(){const raw=$('query').value.trim();const model=$('model').value;const category=$('category').value;const lower=raw.toLowerCase();const jp=terms[lower]||Object.entries(terms).find(([k])=>lower.includes(k))?.[1]||'';const q=[model,raw,jp,category].filter(Boolean).join(' ');const enc=encodeURIComponent(q);$('yahoo').href='https://auctions.yahoo.co.jp/search/search?p='+enc;$('mercari').href='https://jp.mercari.com/search?keyword='+enc;$('upgarage').href='https://www.upgarage.com/en/ec?category=car-items';$('searchState').textContent=raw?'Fraza: '+q:'Wybierz część i rozpocznij wyszukiwanie';return raw;}
-$('searchAll').addEventListener('click',()=>{if(!build()){ $('query').focus();return;}['yahoo','mercari','upgarage'].forEach(id=>window.open($(id).href,'_blank','noopener'));});
+async function runSearch(){
+ const raw=build(); if(!raw){$('query').focus();return;}
+ const model=$('model').value, category=$('category').value;
+ const jp=terms[raw.toLowerCase()]||Object.entries(terms).find(([k])=>raw.toLowerCase().includes(k))?.[1]||'';
+ const q=[model,raw,jp,category].filter(Boolean).join(' ');
+ $('results').innerHTML='<div class="loading">Szukam prawdziwych aukcji Yahoo Japan…</div>';
+ $('resultCount').textContent='Łączenie z Yahoo! Auctions Japan';
+ try{
+  const response=await fetch('https://sucqlziexijaaatayokf.supabase.co/functions/v1/yahoo-search',{
+   method:'POST',
+   headers:{'Content-Type':'application/json','apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN1Y3FsemlleGlqYWFhdGF5b2tmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNTQ4OTUsImV4cCI6MjExMzczMDg5NX0.1RoQXr_uVrjk-jsHZqn01KJ_Zksm-kbWEi7jzDXz080','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN1Y3FsemlleGlqYWFhdGF5b2tmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNTQ4OTUsImV4cCI6MjExMzczMDg5NX0.1RoQXr_uVrjk-jsHZqn01KJ_Zksm-kbWEi7jzDXz080'},
+   body:JSON.stringify({query:q,page:1})
+  });
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.error||'Błąd połączenia');
+  $('resultCount').textContent=(data.total||data.items.length)+' znalezionych aukcji';
+  if(!data.items.length){$('results').innerHTML='<div class="empty">Brak aktywnych aukcji dla tej frazy. Spróbuj innego hasła.</div>';return;}
+  $('results').innerHTML=data.items.map(item=>{
+   const img=item.images&&item.images[0];
+   return '<article class="item">'+(img?'<img loading="lazy" src="'+img+'" alt="">':'<div class="empty">Brak zdjęcia</div>')+
+    '<div class="itembody"><div class="itemtitle">'+escapeHtml(item.title||'Oferta Yahoo Auctions')+'</div>'+
+    '<div class="price">'+Number(item.price||0).toLocaleString('pl-PL')+' ¥</div>'+
+    '<div class="meta">Stan: '+escapeHtml(item.condition||'Nie podano')+' · Licytacje: '+(item.bids||0)+'</div>'+
+    '<a href="'+item.url+'" target="_blank" rel="noopener">ZOBACZ AUKCJĘ ↗</a></div></article>';
+  }).join('');
+ }catch(err){
+  $('results').innerHTML='<div class="empty">'+escapeHtml(err.message)+'<br><small>Sprawdź konfigurację API Yahoo w Supabase.</small></div>';
+  $('resultCount').textContent='Wyszukiwanie niedostępne';
+ }
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+$('searchAll').addEventListener('click',runSearch);
 $('query').addEventListener('keydown',e=>{if(e.key==='Enter')$('searchAll').click();});
 $('category').addEventListener('change',()=>{if($('query').value.trim())build();});
 $('model').addEventListener('change',()=>{if($('query').value.trim())build();});
