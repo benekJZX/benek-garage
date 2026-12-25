@@ -72,7 +72,7 @@ function openUp(){window.open('https://www.upgarage.com/en/','_blank','noopener'
 $('searchAll').addEventListener('click',runSearch);$('query').addEventListener('keydown',e=>{if(e.key==='Enter')runSearch();});
 $('category').addEventListener('change',()=>{if($('category').value||$('query').value.trim())runSearch();});
 $('model').addEventListener('change',()=>{if($('category').value||$('query').value.trim())runSearch();});
-$('seatSearch').addEventListener('click',()=>{const brand=$('seatBrand').value;if(!brand){$('seatBrand').focus();return;}showSources(['シート',brand,$('seatCondition').value].filter(Boolean).join(' '));});
+$('seatSearch').addEventListener('click',()=>{const brand=$('seatBrand').value;if(!brand){$('seatBrand').focus();return;}showSources([brand,'シート',$('seatCondition').value,'-シートレール','-レール','-ブラケット'].filter(Boolean).join(' '));});
 $('steeringSearch').addEventListener('click',()=>{const brand=$('steeringBrand').value;if(!brand){$('steeringBrand').focus();return;}showSources([brand,'ステアリング',$('steeringCondition').value].filter(Boolean).join(' '));});
 $('chooseZen').addEventListener('click',openZen);$('chooseUp').addEventListener('click',openUp);$('backSearch').addEventListener('click',()=>$('sourceChoice').classList.remove('active'));
 const popular=['Lampy przednie','Zderzak','Body kit','Gwint','Wydech'];popular.forEach(label=>{const b=document.createElement('button');b.className='tag';b.textContent=label;b.addEventListener('click',()=>{$('query').value=label.toLowerCase();runSearch();});$('popular').appendChild(b);});
