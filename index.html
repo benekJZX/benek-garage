@@ -83,6 +83,7 @@ button:active{transform:translateY(1px) scale(.99)}
 .footer{border-color:#343c42;letter-spacing:1px}
 .footer span:first-child{color:#d8dfe2;font-weight:800}
 @media(max-width:720px){.hero{padding:42px 18px 28px;margin:8px -4px 16px}.tabs{gap:5px;padding:6px}.tab{padding:0 8px;font-size:10px;letter-spacing:.5px}.searchbox{padding:17px}.hero:before{right:-8px;bottom:-18px}}
+.jpresult{background:#101518;border:1px solid #39434a;border-radius:12px;padding:15px}.jpresult h3{margin:0 0 12px;font-size:15px;letter-spacing:1px}.jpresult h3 span{color:var(--orange)}.jpresult ul{margin:0;padding-left:18px}.jpresult li{margin:7px 0;color:#dce1e3}.jpresult .muted{color:var(--muted);font-size:12px}.dictlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.dictitem{background:#111619;border:1px solid #343e45;border-radius:9px;padding:11px}.dictitem b{color:var(--orange);font-size:15px}.dictitem span{display:block;color:#e5e9eb;font-size:13px;margin-top:3px}.dictitem small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.translatorbox textarea:focus,.translatorbox input:focus{border-color:var(--orange);box-shadow:0 0 0 3px #ff702b20;outline:none}@media(max-width:600px){.dictlist{grid-template-columns:1fr}.tabs{overflow-x:auto}.tab{min-width:105px;flex:1 0 auto}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
 \n.footer-slogan{flex-basis:100%;text-align:center;margin-top:12px;color:var(--orange);font-weight:900;letter-spacing:3px;font-size:12px;text-transform:uppercase}\n
@@ -104,7 +105,7 @@ button:active{transform:translateY(1px) scale(.99)}
 <body><div class="wrap">
 <header class="top"><div class="brand"><button type="button" class="logo-home" id="logoHome" aria-label="Wróć do strony głównej"><img class="brand-logo" src="benek_garage_jzx100_no_car.svg" alt="BENEK GARAGE — JZX100 PARTS FINDER"></button></div></header>
 <main>
-<nav class="tabs" aria-label="Kategorie wyszukiwania"><button class="tab active" data-tab="partsPanel">JZX100 PARTS</button><button class="tab" data-tab="seatsPanel">FOTELE</button><button class="tab" data-tab="steeringPanel">KIEROWNICE</button></nav>
+<nav class="tabs" aria-label="Kategorie wyszukiwania"><button class="tab active" data-tab="partsPanel">JZX100 PARTS</button><button class="tab" data-tab="seatsPanel">FOTELE</button><button class="tab" data-tab="steeringPanel">KIEROWNICE</button><button class="tab" data-tab="translatorPanel">JP TRANSLATOR</button></nav>
 <div id="partsPanel" class="tabpanel active">
 <section class="hero"><div class="eyebrow">JAPANESE MARKETPLACE SEARCH</div><h1>FIND THE PART.<br><span>BUILD THE CAR.</span></h1><p>Wybierz jedną konkretną budę X100: Mark II, Chaser albo Cresta. Wyszukiwanie będzie ograniczone do wybranego modelu.</p></section>
 <section class="searchbox" aria-label="Wyszukiwarka części">
@@ -134,6 +135,22 @@ button:active{transform:translateY(1px) scale(.99)}
 <div class="searchcard"><div class="cardtop"><span class="cardindex">02</span><span class="cardicon">状態</span></div><label for="steeringCondition">STAN KIEROWNICY <small>WHEEL CONDITION</small></label><select id="steeringCondition"><option value="">Nowe i używane</option><option value="新品">Nowe</option><option value="中古">Używane</option></select></div>
 </div><button id="steeringSearch" style="margin-top:16px">SZUKAJ KIEROWNIC ↗</button></section>
 </div>
+<div id="translatorPanel" class="tabpanel">
+<section class="hero"><div class="eyebrow">JAPANESE AUCTION ASSISTANT</div><h1>DECODE THE<br><span>JAPANESE LISTING.</span></h1><p>Wklej tytuł lub opis aukcji. BENEK GARAGE rozpozna znane określenia dotyczące części, stanu i uszkodzeń.</p></section>
+<section class="searchbox translatorbox">
+<div class="eyebrow">01 / LISTING ANALYZER</div>
+<label for="jpText" style="display:block;color:var(--muted);font-size:12px;margin:12px 0 7px">JAPOŃSKI TYTUŁ LUB OPIS AUKCJI</label>
+<textarea id="jpText" rows="4" placeholder="Np. JZX100 チェイサー フロントバンパー 中古 傷あり" style="width:100%;resize:vertical;background:#0b0f11;color:#f4f5f5;border:1px solid #39434a;border-radius:10px;padding:14px;font:14px/1.6 system-ui;outline:none"></textarea>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button id="analyzeJP">ANALIZUJ TEKST ↗</button><button class="backbtn" id="clearJP" style="margin-top:0">WYCZYŚĆ</button></div>
+<div id="jpResult" class="jpresult" aria-live="polite" style="display:none;margin-top:18px"></div>
+<p class="hint">To wersja startowa z rozpoznawaniem słownika. Nie zastępuje pełnego tłumaczenia zdań ani ręcznej weryfikacji aukcji.</p>
+</section>
+<section class="searchbox" style="margin-top:16px">
+<div class="eyebrow">02 / AUCTION DICTIONARY</div><h2 style="margin:8px 0 4px">Słownik aukcyjny</h2><p class="hint" style="margin:0 0 12px">Wyszukaj japońskie słowo lub polskie znaczenie.</p>
+<input id="dictSearch" type="search" placeholder="Np. 傷, zarysowania, używany..." style="width:100%;background:#0b0f11;color:white;border:1px solid #39434a;border-radius:10px;padding:13px;font-size:15px">
+<div id="dictList" class="dictlist"></div>
+</section>
+</div>
 <section class="sourcechoice" id="sourceChoice"><div class="eyebrow">SEARCH READY</div><h2>Gdzie chcesz szukać?</h2><p class="hint" id="chosenQuery"></p><div class="sourcebuttons"><button class="sourcepick" id="chooseZen">ZENMARKET ↗<small>Japońskie aukcje i marketplace’y</small></button><button class="sourcepick" id="chooseUp">UP GARAGE ↗<small>Używane części i wyszukiwanie produktów</small></button></div><button class="backbtn" id="backSearch">← Wróć do ustawień</button></section>
 </main>
 <footer class="footer"><span>© BENEK GARAGE · JZX100 PARTS FINDER</span><span>BUILT FOR THE JDM COMMUNITY</span><span class="footer-slogan">JEBAĆ NOCNĄ JAZDĘ</span></footer>
@@ -153,5 +170,42 @@ $('category').addEventListener('change',()=>{if($('category').value||$('query').
 $('model').addEventListener('change',()=>{if($('category').value||$('query').value.trim())runSearch();});
 $('seatSearch').addEventListener('click',()=>{const brand=$('seatBrand').value;if(!brand){$('seatBrand').focus();return;}showSources([brand,'シート',$('seatCondition').value,'-シートレール','-レール','-ブラケット'].filter(Boolean).join(' '));});
 $('steeringSearch').addEventListener('click',()=>{const brand=$('steeringBrand').value;if(!brand){$('steeringBrand').focus();return;}showSources([brand,'ステアリング',$('steeringCondition').value].filter(Boolean).join(' '));});
+const jpTerms=[
+{jp:'中古',pl:'używany',kind:'Stan',note:'Część używana.'},
+{jp:'新品',pl:'nowy',kind:'Stan',note:'Nowy produkt.'},
+{jp:'未使用',pl:'nieużywany',kind:'Stan',note:'Opis sugeruje, że przedmiot nie był używany.'},
+{jp:'美品',pl:'ładny stan / zadbany',kind:'Stan',note:'Subiektywne określenie sprzedawcy — sprawdź zdjęcia.'},
+{jp:'ジャンク',pl:'uszkodzony / na części',kind:'Uwaga',note:'Może być niesprawny. Czytaj opis bardzo dokładnie.'},
+{jp:'動作確認済み',pl:'sprawdzono działanie',kind:'Stan',note:'Sprzedawca deklaruje sprawdzenie działania.'},
+{jp:'動作未確認',pl:'działanie niesprawdzone',kind:'Uwaga',note:'Nie ma potwierdzenia, że część działa.'},
+{jp:'傷あり',pl:'są zarysowania',kind:'Uszkodzenia',note:'Sprawdź zdjęcia i skalę uszkodzeń.'},
+{jp:'キズ',pl:'rysy / zadrapania',kind:'Uszkodzenia',note:'Ślady na powierzchni.'},
+{jp:'汚れ',pl:'zabrudzenia',kind:'Uszkodzenia',note:'Może wymagać czyszczenia.'},
+{jp:'割れ',pl:'pęknięcie',kind:'Uszkodzenia',note:'Ważne przy zderzakach, lampach i elementach z tworzywa.'},
+{jp:'欠け',pl:'wyszczerbienie / ubytek',kind:'Uszkodzenia',note:'Brak fragmentu materiału.'},
+{jp:'凹み',pl:'wgniecenie',kind:'Uszkodzenia',note:'Odkształcenie powierzchni.'},
+{jp:'錆',pl:'rdza',kind:'Uszkodzenia',note:'Sprawdź, czy korozja jest powierzchniowa.'},
+{jp:'補修跡',pl:'ślady naprawy',kind:'Uszkodzenia',note:'Element był wcześniej naprawiany.'},
+{jp:'塗装',pl:'lakierowanie / lakier',kind:'Opis',note:'Może oznaczać element lakierowany lub wymagający lakierowania — zależy od kontekstu.'},
+{jp:'純正',pl:'oryginalny / OEM',kind:'Opis',note:'Część fabryczna producenta.'},
+{jp:'社外',pl:'zamiennik / aftermarket',kind:'Opis',note:'Część spoza oryginalnej oferty producenta.'},
+{jp:'左右セット',pl:'zestaw lewa + prawa',kind:'Kompletność',note:'Zestaw obejmuje obie strony.'},
+{jp:'片側',pl:'jedna strona',kind:'Kompletność',note:'Nie zakładaj, że w zestawie są dwie sztuki.'},
+{jp:'フロント',pl:'przód / przedni',kind:'Położenie',note:'Przednia część samochodu.'},
+{jp:'リア',pl:'tył / tylny',kind:'Położenie',note:'Tylna część samochodu.'},
+{jp:'バンパー',pl:'zderzak',kind:'Część',note:'Sprawdź, czy oferta dotyczy samej dokładki czy kompletnego zderzaka.'},
+{jp:'フェンダー',pl:'błotnik',kind:'Część',note:'Element nadwozia przy kole.'},
+{jp:'ボンネット',pl:'maska silnika',kind:'Część',note:'Pokrywa komory silnika.'},
+{jp:'ヘッドライト',pl:'lampa przednia',kind:'Część',note:'Sprawdź stronę i wersję lampy.'},
+{jp:'テールランプ',pl:'lampa tylna',kind:'Część',note:'Sprawdź kompletność i wersję nadwozia.'},
+{jp:'サイドステップ',pl:'progi / dokładki progowe',kind:'Część',note:'Zweryfikuj mocowania i stronę.'},
+{jp:'車高調',pl:'zawieszenie gwintowane',kind:'Część',note:'Sprawdź kompletność i stan amortyzatorów.'},
+{jp:'マフラー',pl:'wydech / tłumik',kind:'Część',note:'Sprawdź średnicę, mocowania i homologację.'},
+{jp:'シート',pl:'fotel',kind:'Część',note:'Szyny i mocowania mogą być sprzedawane osobno.'},
+{jp:'ステアリング',pl:'kierownica',kind:'Część',note:'Sprawdź średnicę i rozstaw mocowania.'}
+];
+function renderDict(filter=''){const list=$('dictList');list.textContent='';const f=filter.trim().toLowerCase();const found=jpTerms.filter(t=>!f||[t.jp,t.pl,t.kind,t.note].join(' ').toLowerCase().includes(f));if(!found.length){const p=document.createElement('p');p.className='hint';p.textContent='Brak pasujących haseł w słowniku.';list.append(p);return;}found.forEach(t=>{const d=document.createElement('div');d.className='dictitem';const b=document.createElement('b');b.textContent=t.jp;const s=document.createElement('span');s.textContent=t.pl;const sm=document.createElement('small');sm.textContent=t.kind+' · '+t.note;d.append(b,s,sm);list.append(d);});}
+function analyzeJP(){const input=$('jpText').value.trim(),out=$('jpResult');if(!input){$('jpText').focus();return;}const matches=jpTerms.filter(t=>input.includes(t.jp));out.textContent='';out.style.display='block';const h=document.createElement('h3');h.textContent='ROZPOZNANE INFORMACJE';const ul=document.createElement('ul');if(matches.length){matches.forEach(t=>{const li=document.createElement('li');const strong=document.createElement('strong');strong.textContent=t.pl+' ';strong.style.color='var(--orange)';const rest=document.createTextNode('— '+t.kind+'. '+t.note);li.append(strong,rest);ul.append(li);});}else{const li=document.createElement('li');li.textContent='Nie rozpoznano znanych haseł. Sprawdź słownik poniżej lub wklej dłuższy opis.';ul.append(li);}const note=document.createElement('p');note.className='muted';note.textContent='Wykryto '+matches.length+' znanych określeń. To analiza słownikowa, nie pełne tłumaczenie automatyczne.';out.append(h,ul,note);}
+$('analyzeJP').addEventListener('click',analyzeJP);$('clearJP').addEventListener('click',()=>{$('jpText').value='';$('jpResult').textContent='';$('jpResult').style.display='none';});$('dictSearch').addEventListener('input',e=>renderDict(e.target.value));renderDict();
 $('chooseZen').addEventListener('click',openZen);$('chooseUp').addEventListener('click',openUp);$('backSearch').addEventListener('click',()=>$('sourceChoice').classList.remove('active'));
 </script></body></html>
